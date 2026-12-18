@@ -35,7 +35,7 @@ public class CodeBlock extends MarkdownElement implements BlockElement, Textual 
 	}
 
 	/**
-	 * @see Code#getPredecessor()
+	 * @see Code#getEscapeCharacters()
 	 */
 	@Override
 	public String getEscapeCharacters() {

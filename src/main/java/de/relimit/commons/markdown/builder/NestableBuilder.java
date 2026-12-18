@@ -64,7 +64,9 @@ public abstract class NestableBuilder<P, B extends NestableBuilder<P, B, BE>, BE
 	 * Use this to run the builder in nested mode.
 	 *
 	 * @param element
-	 * @param parentAppender
+	 *            the element being built
+	 * @param parent
+	 *            the appender that receives the completed element
 	 */
 	public NestableBuilder(final BE element, final MarkdownSerializableAppender<P, BE> parent) {
 		this.parent = parent;
@@ -98,7 +100,7 @@ public abstract class NestableBuilder<P, B extends NestableBuilder<P, B, BE>, BE
 
 	/**
 	 * Sets the {@link MarkdownSerializationOptions} that are used if
-	 * {@link #serialize()} is invoked. By default, the
+	 * {@link MarkdownSerializable#serialize()} is invoked. By default, the
 	 * {@link MarkdownSerializationOptions#DEFAULT_OPTIONS} are used. Using this
 	 * method, options specific to this document can be set. This allows for
 	 * pre-configured markdown documents with serialization options specific to

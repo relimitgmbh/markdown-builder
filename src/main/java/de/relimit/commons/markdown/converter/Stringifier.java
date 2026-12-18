@@ -10,8 +10,8 @@ public interface Stringifier<T> {
 
 	/**
 	 * This method is supposed to serialize the Object handed over via
-	 * stringifyable. The default implementation uses {@link #toString()}. The
-	 * {@link ConfigurableStringifier} supports targeting specific classes.
+	 * stringifyable. The default implementation uses {@link Object#toString()}.
+	 * The {@link ConfigurableStringifier} supports targeting specific classes.
 	 *
 	 * @see ConfigurableStringifier
 	 *

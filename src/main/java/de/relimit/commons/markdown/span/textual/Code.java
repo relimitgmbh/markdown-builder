@@ -23,7 +23,7 @@ public class Code extends Text {
 	 * <p>
 	 * To change this to compact mode, use
 	 * {@link OptionsBuilder#codeFences(Fences)} and set
-	 * {@value #COMPACT_FENCES}.
+	 * {@link #COMPACT_FENCES}.
 	 */
 	public static final Fences DEFAULT_FENCES = SAFE_FENCES;
 
@@ -37,7 +37,7 @@ public class Code extends Text {
 	}
 
 	/**
-	 * @see #getPredecessor() on why there is no attempt at escaping code.
+	 * Backticks delimit the code span, so its contents remain literal.
 	 */
 	@Override
 	public String getEscapeCharacters() {

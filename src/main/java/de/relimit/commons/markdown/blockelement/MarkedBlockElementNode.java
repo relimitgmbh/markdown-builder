@@ -15,7 +15,8 @@ import de.relimit.commons.markdown.util.Strings;
  * Please note that the first element added to this
  * {@link MarkedBlockElementNode} needs to be a {@link Paragraph}. A marked
  * block element node cannot start with other {@link BlockElement}s like
- * {@link Table}s, {@link Image}s or even other {@link AbstractList}s.
+ * {@link Table}s, {@link de.relimit.commons.markdown.blockelement.image.Image
+ * Image}s or even other {@link AbstractList}s.
  */
 public abstract class MarkedBlockElementNode<TITLE extends BlockElement> extends BlockElementNode {
 

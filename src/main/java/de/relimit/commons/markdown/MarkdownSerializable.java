@@ -16,7 +16,7 @@ public interface MarkdownSerializable {
 	 * properly handle those.
 	 *
 	 * @param options
-	 * @return
+	 *            the default serialisation options for this element
 	 */
 	void setDefaultOptions(MarkdownSerializationOptions options);
 

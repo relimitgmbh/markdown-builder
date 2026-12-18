@@ -20,8 +20,8 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build and test
-        run: mvn -B -ntp clean verify
+      - name: Build, test and check release packaging
+        run: mvn -B -ntp -Prelease clean verify
 
       - name: Check generated README
         run: |
