@@ -448,7 +448,7 @@ Markdown characters are automatically escaped by default\. This means that chara
 
 ### Rendered
 
-Markdown characters are automatically escaped by default. This means that characters like * or # are not rendered as emphasis. Paths like c:\temp\foo.bar are safe. A pipe | in plain text stays inside its table cell. The ``` Escaper ``` can be configured via ``` MarkdownSerializationOptions ```.
+Markdown characters are automatically escaped by default\. This means that characters like \* or \# are not rendered as emphasis\. Paths like c:\\temp\\foo\.bar are safe\. A pipe \| in plain text stays inside its table cell\. The ``` Escaper ``` can be configured via ``` MarkdownSerializationOptions ```\.
 
 Links
 -----

@@ -2,6 +2,7 @@ package de.relimit.commons.markdown.blockelement.table;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -27,11 +28,28 @@ public class Table extends Node<TableRow> implements BlockElement {
 
 	private int minimumColumnWidth = DEFAULT_MINIMUM_COLUMN_WIDTH;
 
-	private TableMetrics tableMetrics;
-
 	public static class TableMetrics {
 
 		private final Map<Integer, Integer> columnWidths;
+
+		// Measure and emit exactly the same text, even with a stateful stringifier.
+		private final Map<TableCell, String> values = new IdentityHashMap<>();
+
+		String value(final TableCell cell, final MarkdownSerializationOptions options)
+				throws MarkdownSerializationException {
+			if (!values.containsKey(cell)) {
+				values.put(cell, cell.serialize(options));
+			}
+			return values.get(cell);
+		}
+
+		void measure(final TableRow row, final MarkdownSerializationOptions options)
+				throws MarkdownSerializationException {
+			int index = 0;
+			for (final TableCell cell : row.getElements()) {
+				columnWidths.merge(index++, value(cell, options).length(), Integer::max);
+			}
+		}
 
 		public TableMetrics(final Map<Integer, Integer> columnWidths) {
 			this.columnWidths = columnWidths;
@@ -63,41 +81,33 @@ public class Table extends Node<TableRow> implements BlockElement {
 	}
 
 	TableMetrics getTableMetrics(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
-		if (tableMetrics == null) {
-			tableMetrics = calculateTableMetrics(options);
+		final TableMetrics metrics = new TableMetrics(new HashMap<>());
+		for (final TableRow row : elements) {
+			metrics.measure(row, options);
 		}
-		return tableMetrics;
+		return metrics;
 	}
 
 	@Override
 	public List<String> serializeLines(final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
+		final TableMetrics metrics = getTableMetrics(options);
 		final List<String> lines = new ArrayList<>();
-		int index = 0;
 		for (final TableRow row : elements) {
-			appendTo(options, lines, row, index);
-			index++;
+			lines.add(row.format(options, metrics));
+		}
+		if (!lines.isEmpty()) {
+			lines.add(firstRowIsHeader ? 1 : 0, generateHeaderSeparator(options, metrics));
 		}
 		return lines;
 	}
 
-	private void appendTo(final MarkdownSerializationOptions options, final List<String> lines, final TableRow row,
-			final int index) throws MarkdownSerializationException {
-		final boolean isFirstRow = index == 0;
-		if (isFirstRow && !firstRowIsHeader) {
-			lines.add(generateHeaderSeparator(options));
-		}
-
-		lines.addAll(row.serializeLines(options));
-
-		if (isFirstRow && firstRowIsHeader) {
-			lines.add(generateHeaderSeparator(options));
-		}
-	}
-
 	public String generateHeaderSeparator(final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
-		final TableMetrics metrics = getTableMetrics(options);
+		return generateHeaderSeparator(options, getTableMetrics(options));
+	}
+
+	private String generateHeaderSeparator(final MarkdownSerializationOptions options, final TableMetrics metrics) {
 		final Map<Integer, Integer> columnWidths = metrics.getColumnWidths();
 
 		final StringBuilder sb = new StringBuilder();
@@ -134,22 +144,6 @@ public class Table extends Node<TableRow> implements BlockElement {
 			}
 		}
 		return sb.toString();
-	}
-
-	private TableMetrics calculateTableMetrics(final MarkdownSerializationOptions options)
-			throws MarkdownSerializationException {
-		final Map<Integer, Integer> columnWidths = new HashMap<>();
-
-		for (final TableRow row : elements) {
-			final List<Integer> widths = row.getCellWidths(options);
-			int columnIndex = 0;
-			for (final int width : widths) {
-				columnWidths.merge(columnIndex, width, Integer::max);
-				columnIndex++;
-			}
-		}
-
-		return new TableMetrics(columnWidths);
 	}
 
 	public Alignment getAlignment(final int columnIndex) {
@@ -218,19 +212,6 @@ public class Table extends Node<TableRow> implements BlockElement {
 			return Optional.empty();
 		}
 		return Optional.of(elements.get(0));
-	}
-
-	@Override
-	public void invalidateSerialized() {
-		super.invalidateSerialized();
-		for (final TableRow row : elements) {
-			row.invalidateSerialized();
-		}
-		/*
-		 * Not very efficient as the metrics need to be recalculated but will do
-		 * for now
-		 */
-		this.tableMetrics = null;
 	}
 
 }

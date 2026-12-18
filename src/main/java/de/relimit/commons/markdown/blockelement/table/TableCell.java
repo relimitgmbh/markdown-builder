@@ -54,20 +54,4 @@ public class TableCell extends SpanElementNode {
 		return "";
 	}
 
-	/**
-	 * Returns the width of this cell in characters. Unfortunately in order to
-	 * get the width there is no practical option than to serialize its content.
-	 * To minimize the impact on performance we use
-	 * {@link #getSerialized(MarkdownSerializationOptions)} which caches the
-	 * result of the serialization. Consecutive calls to this method should in
-	 * effect just be a call to {@link String#length()}.
-	 *
-	 * @param options
-	 * @return The width of the cell's serialized content
-	 * @throws MarkdownSerializationException
-	 */
-	int getCellWidth(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
-		return getSerialized(options).length();
-	}
-
 }

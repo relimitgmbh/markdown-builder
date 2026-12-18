@@ -1,6 +1,5 @@
 package de.relimit.commons.markdown.blockelement.table;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -8,6 +7,7 @@ import java.util.Optional;
 
 import de.relimit.commons.markdown.MarkdownSerializationException;
 import de.relimit.commons.markdown.Node;
+import de.relimit.commons.markdown.blockelement.table.Table.TableMetrics;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
 import de.relimit.commons.markdown.util.Strings;
 
@@ -67,35 +67,22 @@ public class TableRow extends Node<TableCell> {
 		return getParent().map(parent -> parent.getAlignment(columnIndex, override)).orElse(override);
 	}
 
-	/**
-	 * Returns either the column widths of the {@link Table} (if there is any)
-	 * or the widths of the row's cells. Note that the list of column widths
-	 * from the table might contain more cells (columns) than this row actually
-	 * has. In that case these non existing trailing cells need to be rendered
-	 * as blank cells.
-	 *
-	 * @param options
-	 * @return
-	 * @throws MarkdownSerializationException
-	 */
-	Map<Integer, Integer> getColumnWidths(final MarkdownSerializationOptions options)
-			throws MarkdownSerializationException {
-		if (parent != null) {
-			return parent.getTableMetrics(options).getColumnWidths();
-		}
-		final Map<Integer, Integer> columnWidths = new HashMap<>();
-		int index = 0;
-		for (final TableCell cell : elements) {
-			columnWidths.put(index++, cell.getSerialized(options).length());
-		}
-		return columnWidths;
-	}
-
 	@Override
 	public List<String> serializeLines(final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
-		final Map<Integer, Integer> columnWidths = getColumnWidths(options);
+		final TableMetrics metrics;
+		if (parent == null) {
+			metrics = new TableMetrics(new HashMap<>());
+			metrics.measure(this, options);
+		} else {
+			metrics = parent.getTableMetrics(options);
+		}
+		return List.of(format(options, metrics));
+	}
 
+	String format(final MarkdownSerializationOptions options, final TableMetrics metrics)
+			throws MarkdownSerializationException {
+		final Map<Integer, Integer> columnWidths = metrics.getColumnWidths();
 		final StringBuilder sb = new StringBuilder();
 		for (int columnIndex = 0; columnIndex < columnWidths.size(); columnIndex++) {
 			sb.append(SEPARATOR);
@@ -105,7 +92,7 @@ public class TableRow extends Node<TableCell> {
 				value = "";
 			} else {
 				final TableCell cell = elements.get(columnIndex);
-				value = WHITESPACE + cell.getSerialized(options) + WHITESPACE;
+				value = WHITESPACE + metrics.value(cell, options) + WHITESPACE;
 			}
 			final int targetWidth = columnWidths.get(columnIndex) + 2;
 			final Alignment alignment = getAlignment(columnIndex, options.getDefaultTableCellAlignment());
@@ -115,38 +102,11 @@ public class TableRow extends Node<TableCell> {
 		}
 		sb.append(SEPARATOR);
 
-		final List<String> lines = new ArrayList<>();
-		lines.add(sb.toString());
-		return lines;
+		return sb.toString();
 	}
 
 	public TableCell getCell(final int index) {
 		return elements.get(index);
-	}
-
-	/**
-	 * Returns a list of the widths of the cells in this row. See
-	 * {@link TableCell#getCellWidth(MarkdownSerializationOptions)} on a note on
-	 * performance.
-	 *
-	 * @param options
-	 * @return the widths of the cells in this row
-	 * @throws MarkdownSerializationException
-	 */
-	List<Integer> getCellWidths(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
-		final List<Integer> widths = new ArrayList<>();
-		for (final TableCell cell : elements) {
-			widths.add(cell.getCellWidth(options));
-		}
-		return widths;
-	}
-
-	@Override
-	public void invalidateSerialized() {
-		super.invalidateSerialized();
-		for (final TableCell cell : elements) {
-			cell.invalidateSerialized();
-		}
 	}
 
 }

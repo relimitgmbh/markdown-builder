@@ -56,8 +56,7 @@ public interface MarkdownSerializable {
 	String getSerialized(MarkdownSerializationOptions options, String fallback);
 
 	/**
-	 * Calls {@link MarkdownElement#serialize()} or directly returns its last
-	 * result from {@link MarkdownElement#serialized}.
+	 * Serializes with the supplied options.
 	 *
 	 * @return Markdown as String
 	 * @throws MarkdownSerializationException

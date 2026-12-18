@@ -241,26 +241,29 @@ public class Readme {
 			b.heading(3, props.getProperty("examples.heading.markdown"));
 			b.codeBlock(markdown, Language.MARKDOWN);
 
-			/*
-			 * Add the not yet serialized markdown document node as a block
-			 * element to the main document. This means the sample markdown will
-			 * be seamlessly embedded in the readme file and will be rendered by
-			 * Gitea / Github along with the rest of the readme file. The reader
-			 * can then see what it will actually look like formatted.
-			 */
 			b.heading(3, props.getProperty("examples.heading.rendered"));
-			if (mds instanceof BlockElement) {
-				b.append((BlockElement) mds);
-			} else if (mds instanceof SpanElement) {
-				b.paragraph(mds);
-			} else {
-				throw new AssertionError("Expected either a " + BlockElement.class.getSimpleName() + " or a "
-						+ SpanElement.class.getSimpleName() + " but found a " + mds.getClass().getSimpleName() + ".");
-			}
+			b.append(new RenderedSample(markdown));
 		}
 
 		return b;
 
+	}
+
+	/**
+	 * Embed the exact output above, including the sample's custom stringifiers.
+	 */
+	private static class RenderedSample extends MarkdownElement implements BlockElement {
+
+		private final String markdown;
+
+		RenderedSample(final String markdown) {
+			this.markdown = markdown;
+		}
+
+		@Override
+		public List<String> serializeLines(final MarkdownSerializationOptions options) {
+			return markdown.lines().toList();
+		}
 	}
 
 	public static void main(final String[] args) throws IOException {
