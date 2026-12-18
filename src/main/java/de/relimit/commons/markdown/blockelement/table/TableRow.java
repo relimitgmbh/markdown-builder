@@ -71,7 +71,9 @@ public class TableRow extends Node<TableCell> {
 	public List<String> serializeLines(final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
 		final TableMetrics metrics;
-		if (parent == null) {
+		if (options instanceof Table.RowOptions row) {
+			metrics = row.metrics;
+		} else if (parent == null) {
 			metrics = new TableMetrics(new HashMap<>());
 			metrics.measure(this, options);
 		} else {

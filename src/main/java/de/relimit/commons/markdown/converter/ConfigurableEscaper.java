@@ -25,9 +25,13 @@ public class ConfigurableEscaper extends ConfigurableConverter<Escaper, Textual>
 		return Textual.class;
 	}
 
+	public Escaper forElement(final Textual element) {
+		return forClass(element.getClass());
+	}
+
 	@Override
 	public String escape(final Textual element, final Object stringifyable, final String stringified) {
-		final Escaper escaper = forClass(element.getClass());
+		final Escaper escaper = forElement(element);
 		return escaper.escape(element, stringifyable, stringified);
 	}
 

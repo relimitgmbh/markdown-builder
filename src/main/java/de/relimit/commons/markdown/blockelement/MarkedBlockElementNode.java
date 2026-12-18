@@ -47,6 +47,16 @@ public abstract class MarkedBlockElementNode<TITLE extends BlockElement> extends
 
 	protected abstract String getMarker(MarkdownSerializationOptions options);
 
+	protected String resolveMarker(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
+		return getMarker(options);
+	}
+
+	@Override
+	protected List<String> serializeElement(final BlockElement element, final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
+		return super.serializeElement(element, options.forNestedBlock());
+	}
+
 	@Override
 	protected BlockElement gateKeep(final BlockElement element) {
 		final Class<TITLE> titleClass = getTitleClass();
@@ -75,7 +85,7 @@ public abstract class MarkedBlockElementNode<TITLE extends BlockElement> extends
 		 * the first line is not. Instead it starts with the bullet / number.
 		 */
 		boolean isFirst = true;
-		final String marker = getMarker(options);
+		final String marker = resolveMarker(options);
 		final List<String> headerLines = element.serializeLines(options);
 		final List<String> lines = new ArrayList<>();
 		for (final String headerLine : headerLines) {

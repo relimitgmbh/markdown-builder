@@ -1,5 +1,9 @@
 package de.relimit.commons.markdown.configuration;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
 import de.relimit.commons.markdown.Fences;
 import de.relimit.commons.markdown.MarkdownSerializable;
 import de.relimit.commons.markdown.MarkdownSerializationException;
@@ -16,15 +20,34 @@ import de.relimit.commons.markdown.blockelement.rule.HorizontalRuleCharacter;
 import de.relimit.commons.markdown.blockelement.table.Alignment;
 import de.relimit.commons.markdown.blockelement.table.Table;
 import de.relimit.commons.markdown.blockelement.table.TableCell;
+import de.relimit.commons.markdown.converter.ConfigurableEscaper;
 import de.relimit.commons.markdown.converter.Escaper;
 import de.relimit.commons.markdown.converter.Stringifier;
+import de.relimit.commons.markdown.format.MarkdownFeature;
+import de.relimit.commons.markdown.format.RenderingResult;
+import de.relimit.commons.markdown.format.RenderingWarning;
+import de.relimit.commons.markdown.format.TargetFormat;
+import de.relimit.commons.markdown.format.TargetFormats;
+import de.relimit.commons.markdown.format.UnsupportedFeaturePolicy;
+import de.relimit.commons.markdown.span.AbstractHyperLink;
 import de.relimit.commons.markdown.span.textual.Code;
+import de.relimit.commons.markdown.span.textual.PlainText;
 import de.relimit.commons.markdown.span.textual.Textual;
 import de.relimit.commons.markdown.util.Args;
 
 public class MarkdownSerializationOptions {
 
 	public static final MarkdownSerializationOptions DEFAULT_OPTIONS = new MarkdownSerializationOptions();
+
+	private TargetFormat targetFormat = TargetFormats.DEFAULT;
+	private UnsupportedFeaturePolicy policy = UnsupportedFeaturePolicy.FALLBACK;
+	private Boolean inlineHtml;
+
+	private record SerializationContext(boolean tableCell, boolean nestedBlock, Consumer<RenderingWarning> warnings) {
+	}
+
+	private SerializationContext context = new SerializationContext(false, false, warning -> {
+	});
 
 	private Stringifier<Object> serializer;
 
@@ -73,6 +96,10 @@ public class MarkdownSerializationOptions {
 	 * @param template
 	 */
 	public MarkdownSerializationOptions(final MarkdownSerializationOptions template) {
+		targetFormat = template.targetFormat;
+		policy = template.policy;
+		inlineHtml = template.inlineHtml;
+		context = template.context;
 		setSerializer(template.getSerializer());
 		setEscaper(template.getEscaper());
 		setLineSeparator(template.getLineSeparator());
@@ -89,6 +116,76 @@ public class MarkdownSerializationOptions {
 
 	public MarkdownSerializationOptions copy() {
 		return new MarkdownSerializationOptions(this);
+	}
+
+	public TargetFormat getTargetFormat() {
+		return targetFormat;
+	}
+
+	public void setTargetFormat(final TargetFormat targetFormat) {
+		this.targetFormat = Args.notNull(targetFormat, "Target format");
+	}
+
+	public UnsupportedFeaturePolicy getUnsupportedFeaturePolicy() {
+		return policy;
+	}
+
+	public void setUnsupportedFeaturePolicy(final UnsupportedFeaturePolicy policy) {
+		this.policy = Args.notNull(policy, "Unsupported feature policy");
+	}
+
+	public void setInlineHtml(final boolean allowed) {
+		inlineHtml = allowed;
+	}
+
+	public boolean allowsInlineHtml() {
+		return inlineHtml != null ? inlineHtml : targetFormat.supports(MarkdownFeature.INLINE_HTML);
+	}
+
+	public boolean isTableCell() {
+		return context.tableCell();
+	}
+
+	public MarkdownSerializationOptions forTableCell() {
+		final MarkdownSerializationOptions scoped = copy();
+		scoped.context = new SerializationContext(true, isNestedBlock(), context.warnings());
+		return scoped;
+	}
+
+	public boolean isNestedBlock() {
+		return context.nestedBlock();
+	}
+
+	public MarkdownSerializationOptions forNestedBlock() {
+		if (isNestedBlock()) {
+			return this;
+		}
+		final MarkdownSerializationOptions scoped = copy();
+		scoped.context = new SerializationContext(isTableCell(), true, context.warnings());
+		return scoped;
+	}
+
+	public RenderingResult render(final MarkdownSerializable element) throws MarkdownSerializationException {
+		final List<RenderingWarning> diagnostics = new ArrayList<>();
+		final MarkdownSerializationOptions scoped = copy();
+		scoped.context = new SerializationContext(false, false, diagnostics::add);
+		return new RenderingResult(element.serialize(scoped), diagnostics);
+	}
+
+	/**
+	 * True when the caller should substitute the indicated portable
+	 * representation.
+	 */
+	public boolean useFallback(final MarkdownFeature feature, final String substitute)
+			throws MarkdownSerializationException {
+		final String message = targetFormat.getName() + " cannot represent " + feature;
+		if (policy == UnsupportedFeaturePolicy.STRICT) {
+			throw new MarkdownSerializationException(message);
+		}
+		final boolean fallback = policy == UnsupportedFeaturePolicy.FALLBACK;
+		context.warnings().accept(new RenderingWarning(feature,
+				message + (fallback ? ". Using " + substitute + "." : ". Passing the original syntax through.")));
+		return fallback;
 	}
 
 	public Stringifier<Object> getSerializer() {
@@ -189,8 +286,8 @@ public class MarkdownSerializationOptions {
 	}
 
 	/**
-	 * Sugar nethod that performs serialization and escaping in one go. The
-	 * options are passed through all calls to
+	 * Convenience method that performs serialization and escaping in one go.
+	 * The options are passed through all calls to
 	 * {@link MarkdownSerializable#serialize(MarkdownSerializationOptions)} so
 	 * this method is conveniently available where it is needed.
 	 *
@@ -200,9 +297,17 @@ public class MarkdownSerializationOptions {
 	 */
 	public String stringify(final Textual element) throws MarkdownSerializationException {
 		final Object stringifyable = element.getStringifyable();
-		String stringified = getSerializer().stringify(element, stringifyable);
-		stringified = getEscaper().escape(element, stringifyable, stringified);
-		return stringified;
+		final String text = getSerializer().stringify(element, stringifyable);
+		if (targetFormat == TargetFormats.DEFAULT) {
+			return getEscaper().escape(element, stringifyable, text);
+		}
+		final Escaper effective = getEscaper() instanceof ConfigurableEscaper configured
+				? configured.forElement(element)
+				: getEscaper();
+		if (effective == Escaper.ESCAPE_MARKDOWN
+				&& (element instanceof PlainText || element instanceof AbstractHyperLink)) {
+			return targetFormat.escapeText(element, text, isTableCell());
+		}
+		return effective.escape(element, stringifyable, text);
 	}
-
 }

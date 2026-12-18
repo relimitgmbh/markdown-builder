@@ -56,6 +56,11 @@ public abstract class SpanElementNode extends Node<SpanElement> {
 
 	protected abstract Fences getFences(MarkdownSerializationOptions options);
 
+	protected Fences resolveFences(final MarkdownSerializationOptions options, final List<String> lines)
+			throws MarkdownSerializationException {
+		return getFences(options);
+	}
+
 	protected boolean swallowIfEmpty() {
 		return true;
 	}
@@ -102,7 +107,7 @@ public abstract class SpanElementNode extends Node<SpanElement> {
 			lines.add("");
 		}
 
-		final Fences fences = getFences(options);
+		final Fences fences = resolveFences(options, lines);
 		// Add a fence to the beginning of the first line
 		fences.getLeading().ifPresent(s -> lines.set(0, s + lines.get(0)));
 		fences.getTrailing().ifPresent(s -> {

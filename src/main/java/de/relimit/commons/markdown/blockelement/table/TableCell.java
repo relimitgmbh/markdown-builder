@@ -1,9 +1,11 @@
 package de.relimit.commons.markdown.blockelement.table;
 
+import java.util.List;
+
 import de.relimit.commons.markdown.Fences;
-import de.relimit.commons.markdown.MarkdownElement;
 import de.relimit.commons.markdown.MarkdownSerializationException;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
+import de.relimit.commons.markdown.format.MarkdownFeature;
 import de.relimit.commons.markdown.span.SpanElement;
 import de.relimit.commons.markdown.span.SpanElementNode;
 
@@ -40,7 +42,13 @@ public class TableCell extends SpanElementNode {
 	 */
 	@Override
 	public String serialize(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
-		return MarkdownElement.serialize(this, options, options.getTableCellLineSeparator());
+		final List<String> lines = serializeLines(options.forTableCell());
+		String separator = options.getTableCellLineSeparator();
+		if (lines.size() > 1 && DEFAULT_TABLE_CELL_LINE_SEPARATOR.equals(separator) && !options.allowsInlineHtml()
+				&& options.useFallback(MarkdownFeature.INLINE_HTML, "a space between table cell lines")) {
+			separator = " ";
+		}
+		return String.join(separator, lines);
 	}
 
 	/**
