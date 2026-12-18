@@ -182,7 +182,9 @@ public class MarkdownSerializationOptions {
 		if (policy == UnsupportedFeaturePolicy.STRICT) {
 			throw new MarkdownSerializationException(message);
 		}
-		final boolean fallback = policy == UnsupportedFeaturePolicy.FALLBACK;
+		// An explicit ban on generated HTML also applies in passthrough mode.
+		final boolean fallback = policy == UnsupportedFeaturePolicy.FALLBACK
+				|| (feature == MarkdownFeature.INLINE_HTML && Boolean.FALSE.equals(inlineHtml));
 		context.warnings().accept(new RenderingWarning(feature,
 				message + (fallback ? ". Using " + substitute + "." : ". Passing the original syntax through.")));
 		return fallback;

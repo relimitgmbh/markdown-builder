@@ -123,10 +123,15 @@ public class Table extends Node<TableRow> implements BlockElement {
 			lines.add(new TableRow().format(options, metrics));
 		}
 		final RowOptions rowOptions = new RowOptions(options, metrics);
-		for (final TableRow row : elements) {
-			lines.addAll(row.serializeLines(rowOptions));
+		if (!firstRowIsHeader) {
+			lines.add(generateHeaderSeparator(rowOptions));
 		}
-		lines.add(addHeader || firstRowIsHeader ? 1 : 0, generateHeaderSeparator(rowOptions));
+		for (int index = 0; index < elements.size(); index++) {
+			lines.addAll(elements.get(index).serializeLines(rowOptions));
+			if (index == 0 && firstRowIsHeader) {
+				lines.add(generateHeaderSeparator(rowOptions));
+			}
+		}
 		return lines;
 	}
 

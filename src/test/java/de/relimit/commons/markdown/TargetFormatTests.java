@@ -30,6 +30,8 @@ import de.relimit.commons.markdown.blockelement.admonition.DefaultType;
 import de.relimit.commons.markdown.blockelement.admonition.Expansion;
 import de.relimit.commons.markdown.blockelement.quotes.Blockquotes;
 import de.relimit.commons.markdown.blockelement.table.Table;
+import de.relimit.commons.markdown.blockelement.table.TableCell;
+import de.relimit.commons.markdown.blockelement.table.TableRow;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
 import de.relimit.commons.markdown.configuration.OptionsBuilder;
 import de.relimit.commons.markdown.converter.Escaper;
@@ -208,5 +210,33 @@ class TargetFormatTests {
 			}
 			assertEquals(original, sample.serialize(), method.getName());
 		}
+	}
+
+	@Test
+	void explicitHtmlSettingAlsoAppliesToPassthrough() throws MarkdownSerializationException {
+		final Table table = new Table(List.of(row("Label"), row("two\nlines")));
+		final MarkdownSerializationOptions options = new OptionsBuilder().targetFormat(GITHUB).inlineHtml(false)
+				.unsupportedFeaturePolicy(UnsupportedFeaturePolicy.PASSTHROUGH).build();
+		final RenderingResult result = table.render(options);
+		assertTrue(result.markdown().contains("two lines"));
+		assertEquals(MarkdownFeature.INLINE_HTML, result.warnings().getFirst().feature());
+		options.setUnsupportedFeaturePolicy(UnsupportedFeaturePolicy.STRICT);
+		assertThrows(MarkdownSerializationException.class, () -> table.serialize(options));
+		assertTrue(table.serialize(GITHUB).contains("two<br />lines"));
+	}
+
+	@Test
+	void customRowKeepsItsSerializationHookAndHeaderPosition() throws MarkdownSerializationException {
+		final TableRow header = new TableRow() {
+			@Override
+			public List<String> serializeLines(final MarkdownSerializationOptions options)
+					throws MarkdownSerializationException {
+				return List.of("<!-- Caption -->", super.serializeLines(options).getFirst());
+			}
+		};
+		header.append(new TableCell("Flag"));
+		final Table table = new Table(List.of(header, row("yes")));
+		assertEquals(List.of("<!-- Caption -->", "| Flag |", "| ---- |", "| yes  |"),
+				table.serialize(GFM).lines().toList());
 	}
 }
