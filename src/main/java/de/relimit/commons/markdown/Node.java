@@ -22,8 +22,7 @@ import de.relimit.commons.markdown.span.SpanElementNode;
  * but this is not defined by markdown.
  *
  * @param <T>
- *            The type of element that can be
- *            {@link #append(MarkdownSerializable)}ed to this node.
+ *            The type of element that can be appended to this node.
  */
 public abstract class Node<T extends MarkdownSerializable> extends MarkdownElement {
 
