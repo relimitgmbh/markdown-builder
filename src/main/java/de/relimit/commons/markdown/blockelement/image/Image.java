@@ -7,16 +7,16 @@ import de.relimit.commons.markdown.span.AbstractHyperLink;
 
 public class Image extends AbstractHyperLink implements BlockElement {
 
-	public Image(String url, Object stringifyable) {
+	public Image(final String url, final Object stringifyable) {
 		super(url, stringifyable);
 	}
 
-	public Image(String url) {
+	public Image(final String url) {
 		this(url, url);
 	}
 
 	@Override
-	protected String serializeLink(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	protected String serializeLink(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		return "!" + super.serializeLink(options);
 	}
 

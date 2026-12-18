@@ -6,9 +6,9 @@ public enum Expansion {
 	EXPANDABLE("???"),
 	EXPANDED("???+");
 
-	private String marker;
+	private final String marker;
 
-	private Expansion(String marker) {
+	private Expansion(final String marker) {
 		this.marker = marker;
 	}
 

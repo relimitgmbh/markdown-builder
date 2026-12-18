@@ -7,7 +7,7 @@ public class TaskListItem extends ListItem {
 
 	private boolean completed;
 
-	public TaskListItem(Paragraph title, boolean completed) {
+	public TaskListItem(final Paragraph title, final boolean completed) {
 		super(title);
 		this.completed = completed;
 	}
@@ -16,12 +16,12 @@ public class TaskListItem extends ListItem {
 		return completed;
 	}
 
-	public void setCompleted(boolean completed) {
+	public void setCompleted(final boolean completed) {
 		this.completed = completed;
 	}
 
 	@Override
-	protected String getMarker(MarkdownSerializationOptions options) {
+	protected String getMarker(final MarkdownSerializationOptions options) {
 		return "- [" + (completed ? "x" : " ") + "]";
 	}
 

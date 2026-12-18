@@ -55,13 +55,12 @@ public interface Escaper {
 	 * characters the {@link Textual} considers to be candidates for escaping.
 	 * <p>
 	 * The stringifyable Object is also supplied to be symmetrical with
-	 * {@link Stringifier}. Custom escapers may decide to escape (or not
-	 * escape) text based on the type of stringifyable Object the text
-	 * originates from. The {@link ConfigurableEscaper} is built to help do just
-	 * that.
+	 * {@link Stringifier}. Custom escapers may decide to escape (or not escape)
+	 * text based on the type of stringifyable Object the text originates from.
+	 * The {@link ConfigurableEscaper} is built to help do just that.
 	 * <p>
 	 * The method should never return <code>null</code> but an empty String.
-	 * 
+	 *
 	 * @param e
 	 * @param stringifyable
 	 * @param stringified

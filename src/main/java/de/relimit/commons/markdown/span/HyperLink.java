@@ -4,15 +4,15 @@ import java.net.URL;
 
 public class HyperLink extends AbstractHyperLink implements SpanElement {
 
-	public HyperLink(String url, Object stringifyable) {
+	public HyperLink(final String url, final Object stringifyable) {
 		super(url, stringifyable);
 	}
 
-	public HyperLink(URL url, Object stringifyable) {
+	public HyperLink(final URL url, final Object stringifyable) {
 		this(url.toString(), stringifyable);
 	}
 
-	public HyperLink(URL url) {
+	public HyperLink(final URL url) {
 		/*
 		 * The second argument is the display text. Add the URL natively (do not
 		 * invoke toString here) so a specialized stringifyer will be used
@@ -22,7 +22,7 @@ public class HyperLink extends AbstractHyperLink implements SpanElement {
 		this(url, url);
 	}
 
-	public HyperLink(String url) {
+	public HyperLink(final String url) {
 		this(url, url);
 	}
 

@@ -8,7 +8,7 @@ import java.util.Set;
 
 public abstract class ConfigurableConverter<C, T> {
 
-	private Map<Class<? extends T>, C> converters = new HashMap<>();
+	private final Map<Class<? extends T>, C> converters = new HashMap<>();
 
 	private Map<Class<? extends T>, C> cache = new HashMap<>();
 
@@ -18,11 +18,11 @@ public abstract class ConfigurableConverter<C, T> {
 
 	/**
 	 * See <a href="https://stackoverflow.com/a/9797689">Stack Overflow</a>
-	 * 
+	 *
 	 * @param clazz
 	 * @return
 	 */
-	private static Set<Class<?>> getNearestClasses(Class<?> clazz) {
+	private static Set<Class<?>> getNearestClasses(final Class<?> clazz) {
 		final Set<Class<?>> classes = new LinkedHashSet<>();
 		final Set<Class<?>> nextLevel = new LinkedHashSet<>();
 		nextLevel.add(clazz);
@@ -43,7 +43,7 @@ public abstract class ConfigurableConverter<C, T> {
 		return classes;
 	}
 
-	protected C forClass(Class<? extends T> clazz) {
+	protected C forClass(final Class<? extends T> clazz) {
 		// For speed
 		if (converters.isEmpty()) {
 			return getDefault();
@@ -76,7 +76,7 @@ public abstract class ConfigurableConverter<C, T> {
 		cache = new HashMap<>();
 	}
 
-	public void register(Class<? extends T> clazz, C converter) {
+	public void register(final Class<? extends T> clazz, final C converter) {
 		converters.put(clazz, converter);
 		invalidateCache();
 	}
@@ -84,10 +84,10 @@ public abstract class ConfigurableConverter<C, T> {
 	/**
 	 * Registers a converter for {@link Object}. This is a fallback converter in
 	 * case no class specific ones are registered.
-	 * 
+	 *
 	 * @param defaultConverter
 	 */
-	public void registerDefault(C defaultConverter) {
+	public void registerDefault(final C defaultConverter) {
 		register(getBaseType(), defaultConverter);
 	}
 

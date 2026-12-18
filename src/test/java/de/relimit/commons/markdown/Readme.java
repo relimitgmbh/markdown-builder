@@ -72,13 +72,13 @@ public class Readme {
 	 * A poor man's source code parser that extracts all methods annotated
 	 * with @Sample from the Samples.java source file and returns them as a Map.
 	 * The key of the map is the key defined in the annotation.
-	 * 
+	 *
 	 * @see Samples
-	 * 
+	 *
 	 * @return
 	 * @throws IOException
 	 */
-	private static Map<String, List<String>> parseSourceFile(Class<?> clazz) throws IOException {
+	private static Map<String, List<String>> parseSourceFile(final Class<?> clazz) throws IOException {
 		/*
 		 * Attempts to get the source file of the Samples class. Should also
 		 * work on Windows but untested. The package path is created from the
@@ -145,7 +145,7 @@ public class Readme {
 
 	/**
 	 * Parses a string in the form 'abc(key="value",key="value")'.
-	 * 
+	 *
 	 * @param s
 	 * @return
 	 */
@@ -263,7 +263,7 @@ public class Readme {
 
 	}
 
-	public static void main(String[] args) throws IOException {
+	public static void main(final String[] args) throws IOException {
 
 		final String markdown;
 		try {

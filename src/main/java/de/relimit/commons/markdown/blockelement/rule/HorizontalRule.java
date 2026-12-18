@@ -27,9 +27,9 @@ public class HorizontalRule extends MarkdownElement implements BlockElement {
 		ASTERISK('*'),
 		UNDERSCORE('_');
 
-		private char character;
+		private final char character;
 
-		private RuleCharacter(char character) {
+		private RuleCharacter(final char character) {
 			this.character = character;
 		}
 
@@ -42,7 +42,7 @@ public class HorizontalRule extends MarkdownElement implements BlockElement {
 
 	public static final int MINIMUM_LENGTH = 3;
 
-	private int length;
+	private final int length;
 
 	private HorizontalRuleCharacter characterSupplier;
 
@@ -50,7 +50,7 @@ public class HorizontalRule extends MarkdownElement implements BlockElement {
 		this(MINIMUM_LENGTH);
 	}
 
-	public HorizontalRule(HorizontalRuleCharacter characterSupplier) {
+	public HorizontalRule(final HorizontalRuleCharacter characterSupplier) {
 		this(MINIMUM_LENGTH);
 		/*
 		 * While it can be null it does not make sense to use this constructor
@@ -59,12 +59,13 @@ public class HorizontalRule extends MarkdownElement implements BlockElement {
 		this.characterSupplier = Args.notNull(characterSupplier, "characterSupplier");
 	}
 
-	public HorizontalRule(int length) {
+	public HorizontalRule(final int length) {
 		this.length = Math.max(MINIMUM_LENGTH, length);
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		final List<String> lines = new ArrayList<>();
 		lines.add(Strings.fill(length, Optional.ofNullable(characterSupplier)
 				.orElse(options.getDefaultHorizontalRuleCharacter()).getCharacter()));

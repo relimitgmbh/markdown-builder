@@ -24,7 +24,7 @@ public class Admonition extends MarkedBlockElementNode<Title> implements BlockEl
 
 	private Display display;
 
-	public Admonition(Title title) {
+	public Admonition(final Title title) {
 		super(title);
 	}
 
@@ -32,7 +32,7 @@ public class Admonition extends MarkedBlockElementNode<Title> implements BlockEl
 		return type != null ? type : DEFAULT_TYPE;
 	}
 
-	public void setType(Type type) {
+	public void setType(final Type type) {
 		this.type = type;
 		invalidateSerialized();
 	}
@@ -41,7 +41,7 @@ public class Admonition extends MarkedBlockElementNode<Title> implements BlockEl
 		return expansion != null ? expansion : DEFAULT_EXPANSION;
 	}
 
-	public void setExpansion(Expansion expansion) {
+	public void setExpansion(final Expansion expansion) {
 		this.expansion = expansion;
 		invalidateSerialized();
 	}
@@ -50,7 +50,7 @@ public class Admonition extends MarkedBlockElementNode<Title> implements BlockEl
 		return display != null ? display : DEFAULT_DISPLAY;
 	}
 
-	public void setDisplay(Display display) {
+	public void setDisplay(final Display display) {
 		this.display = display;
 		invalidateSerialized();
 	}
@@ -61,7 +61,7 @@ public class Admonition extends MarkedBlockElementNode<Title> implements BlockEl
 	}
 
 	@Override
-	protected String getMarker(MarkdownSerializationOptions options) {
+	protected String getMarker(final MarkdownSerializationOptions options) {
 		final StringBuilder markerBuilder = new StringBuilder();
 		markerBuilder
 				.append(Optional.ofNullable(expansion).orElse(options.getDefaultAdmonitionExpansion()).getMarker());

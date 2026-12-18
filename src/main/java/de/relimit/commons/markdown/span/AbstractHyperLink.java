@@ -11,16 +11,16 @@ import de.relimit.commons.markdown.span.textual.Textual;
 
 public abstract class AbstractHyperLink extends MarkdownElement implements Textual {
 
-	private String url;
+	private final String url;
 
-	private Object stringifyable;
+	private final Object stringifyable;
 
-	public AbstractHyperLink(String url, Object stringifyable) {
+	public AbstractHyperLink(final String url, final Object stringifyable) {
 		this.url = url;
 		this.stringifyable = stringifyable;
 	}
 
-	public AbstractHyperLink(String url) {
+	public AbstractHyperLink(final String url) {
 		this(url, url);
 	}
 
@@ -38,7 +38,7 @@ public abstract class AbstractHyperLink extends MarkdownElement implements Textu
 		return url;
 	}
 
-	protected String serializeLink(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	protected String serializeLink(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		final StringBuilder sb = new StringBuilder();
 		final String text = options.stringify(this);
 		sb.append("[").append(text).append("]");
@@ -48,7 +48,8 @@ public abstract class AbstractHyperLink extends MarkdownElement implements Textu
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		final List<String> lines = new ArrayList<>();
 		lines.add(serializeLink(options));
 		return lines;

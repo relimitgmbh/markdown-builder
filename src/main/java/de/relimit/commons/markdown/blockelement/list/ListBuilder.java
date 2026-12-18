@@ -21,11 +21,11 @@ import de.relimit.commons.markdown.builder.NodeBuilder;
 public abstract class ListBuilder<P, B extends ListBuilder<P, B, BE, B2, NE>, BE extends AbstractList<NE>, B2 extends ListItemBuilder<B, B2, NE>, NE extends ListItem>
 		extends NodeBuilder<P, B, BE, NE> {
 
-	protected ListBuilder(BE element, MarkdownSerializableAppender<P, BE> parentAppender) {
+	protected ListBuilder(final BE element, final MarkdownSerializableAppender<P, BE> parentAppender) {
 		super(element, parentAppender);
 	}
 
-	protected ListBuilder(BE element) {
+	protected ListBuilder(final BE element) {
 		super(element);
 	}
 
@@ -33,11 +33,11 @@ public abstract class ListBuilder<P, B extends ListBuilder<P, B, BE, B2, NE>, BE
 
 	abstract B2 createListItemBuilder(NE listItem, MarkdownSerializableAppender<B, NE> appender);
 
-	public B2 startItem(Object title) {
+	public B2 startItem(final Object title) {
 		return startItem(new Paragraph(title));
 	}
 
-	public B2 startItem(Paragraph title) {
+	public B2 startItem(final Paragraph title) {
 		/*
 		 * Indentation leven doesn't matter because it will be set upon
 		 * insertion
@@ -47,16 +47,16 @@ public abstract class ListBuilder<P, B extends ListBuilder<P, B, BE, B2, NE>, BE
 	}
 
 	@Override
-	protected NE gateKeep(NE element) {
+	protected NE gateKeep(final NE element) {
 		element.setIndentationLevel(1);
 		return element;
 	}
 
-	public B item(Paragraph title) {
+	public B item(final Paragraph title) {
 		return startItem(title).end();
 	}
 
-	public B item(Object stringifyable) {
+	public B item(final Object stringifyable) {
 		return item(new Paragraph(stringifyable));
 	}
 

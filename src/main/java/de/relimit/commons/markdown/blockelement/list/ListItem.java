@@ -13,7 +13,7 @@ import de.relimit.commons.markdown.blockelement.table.Table;
  */
 public abstract class ListItem extends MarkedBlockElementNode<Paragraph> {
 
-	protected ListItem(Paragraph title) {
+	protected ListItem(final Paragraph title) {
 		super(title);
 	}
 

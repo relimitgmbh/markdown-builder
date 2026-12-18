@@ -22,7 +22,7 @@ public abstract class SpanElementNode extends Node<SpanElement> {
 	protected SpanElementNode() {
 	}
 
-	protected SpanElementNode(SpanElement... elements) {
+	protected SpanElementNode(final SpanElement... elements) {
 		append(elements);
 	}
 
@@ -35,10 +35,10 @@ public abstract class SpanElementNode extends Node<SpanElement> {
 	 * wrapped in a {@link PlainText} and consequently be serialized according
 	 * to the {@link Stringifier} set via {@link MarkdownSerializationOptions}.
 	 * ({@link #toString()} by default)
-	 * 
+	 *
 	 * @param elements
 	 */
-	protected SpanElementNode(Object... elements) {
+	protected SpanElementNode(final Object... elements) {
 		final Stream<SpanElement> spanElements = Arrays.stream(elements).map(e -> {
 			if (e instanceof MarkdownSerializable) {
 				if (e instanceof SpanElement) {
@@ -72,7 +72,8 @@ public abstract class SpanElementNode extends Node<SpanElement> {
 	 * the first line of the next span element meet on the same line.
 	 */
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		final List<String> lines = new ArrayList<>();
 		StringBuilder currentLine = new StringBuilder();
 		for (final SpanElement element : elements) {
@@ -97,9 +98,8 @@ public abstract class SpanElementNode extends Node<SpanElement> {
 		if (lines.isEmpty()) {
 			if (swallowIfEmpty()) {
 				return lines;
-			} else {
-				lines.add("");
 			}
+			lines.add("");
 		}
 
 		final Fences fences = getFences(options);

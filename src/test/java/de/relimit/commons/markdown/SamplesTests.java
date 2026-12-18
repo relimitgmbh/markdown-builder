@@ -15,9 +15,9 @@ import org.junit.jupiter.api.TestFactory;
 
 public class SamplesTests {
 
-	private Samples samples = new Samples();
+	private final Samples samples = new Samples();
 
-	private void serialize(MarkdownSerializable markdownSerializable) throws MarkdownSerializationException {
+	private void serialize(final MarkdownSerializable markdownSerializable) throws MarkdownSerializationException {
 		markdownSerializable.serialize();
 	}
 

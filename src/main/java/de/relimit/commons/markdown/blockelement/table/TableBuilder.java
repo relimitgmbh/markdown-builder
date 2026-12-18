@@ -10,7 +10,7 @@ import de.relimit.commons.markdown.builder.NodeBuilder;
  */
 public class TableBuilder<P> extends NodeBuilder<P, TableBuilder<P>, Table, TableRow> {
 
-	public TableBuilder(MarkdownSerializableAppender<P, Table> parent) {
+	public TableBuilder(final MarkdownSerializableAppender<P, Table> parent) {
 		super(new Table(), parent);
 	}
 
@@ -25,7 +25,7 @@ public class TableBuilder<P> extends NodeBuilder<P, TableBuilder<P>, Table, Tabl
 
 	// General table properties
 
-	public TableBuilder<P> align(Alignment... alignments) {
+	public TableBuilder<P> align(final Alignment... alignments) {
 		int index = 0;
 		for (final Alignment alignment : alignments) {
 			align(index, alignment);
@@ -34,12 +34,12 @@ public class TableBuilder<P> extends NodeBuilder<P, TableBuilder<P>, Table, Tabl
 		return this;
 	}
 
-	public TableBuilder<P> align(int index, Alignment alignment) {
+	public TableBuilder<P> align(final int index, final Alignment alignment) {
 		getElement().setAlignment(index, alignment);
 		return this;
 	}
 
-	public TableBuilder<P> defaultAlignment(Alignment alignment) {
+	public TableBuilder<P> defaultAlignment(final Alignment alignment) {
 		getElement().setDefaultAlignment(alignment);
 		return this;
 	}
@@ -49,12 +49,12 @@ public class TableBuilder<P> extends NodeBuilder<P, TableBuilder<P>, Table, Tabl
 		return this;
 	}
 
-	public TableBuilder<P> firstRowisHeader(boolean firstRowIsHeader) {
+	public TableBuilder<P> firstRowisHeader(final boolean firstRowIsHeader) {
 		getElement().useFirstRowAsHeader(firstRowIsHeader);
 		return this;
 	}
 
-	public TableBuilder<P> minColumnWidth(int minColumnWidth) {
+	public TableBuilder<P> minColumnWidth(final int minColumnWidth) {
 		getElement().setMinimumColumnWidth(minColumnWidth);
 		return this;
 	}

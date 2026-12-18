@@ -10,12 +10,12 @@ import de.relimit.commons.markdown.builder.MarkdownSerializableAppender;
  */
 public class UnorderedListItemBuilder<P> extends ListItemBuilder<P, UnorderedListItemBuilder<P>, UnorderedListItem> {
 
-	public UnorderedListItemBuilder(UnorderedListItem listItem,
-			MarkdownSerializableAppender<P, UnorderedListItem> parentAppender) {
+	public UnorderedListItemBuilder(final UnorderedListItem listItem,
+			final MarkdownSerializableAppender<P, UnorderedListItem> parentAppender) {
 		super(listItem, parentAppender);
 	}
 
-	public UnorderedListItemBuilder(Paragraph title) {
+	public UnorderedListItemBuilder(final Paragraph title) {
 		super(new UnorderedListItem(title));
 	}
 

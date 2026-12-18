@@ -11,24 +11,24 @@ public class Paragraph extends SpanElementNode implements BlockElement {
 	public Paragraph() {
 	}
 
-	public Paragraph(Object stringifyable) {
+	public Paragraph(final Object stringifyable) {
 		super(stringifyable);
 	}
 
-	public Paragraph(SpanElement... elements) {
+	public Paragraph(final SpanElement... elements) {
 		super(elements);
 	}
 
-	public Paragraph(SpanElement element) {
+	public Paragraph(final SpanElement element) {
 		super(element);
 	}
 
-	public Paragraph(String text) {
+	public Paragraph(final String text) {
 		super(text);
 	}
 
 	@Override
-	public Fences getFences(MarkdownSerializationOptions options) {
+	public Fences getFences(final MarkdownSerializationOptions options) {
 		return Fences.none();
 	}
 

@@ -18,9 +18,9 @@ public class Emphasis extends SpanElementNode implements SpanElement {
 		SUBSCRIPT("~"),
 		SUPERSCRIPT("^");
 
-		private String marker;
+		private final String marker;
 
-		private Type(String marker) {
+		private Type(final String marker) {
 			this.marker = marker;
 		}
 
@@ -31,26 +31,26 @@ public class Emphasis extends SpanElementNode implements SpanElement {
 
 	}
 
-	private Fences fences;
+	private final Fences fences;
 
-	private static Fences fromType(EmphasisType type) {
+	private static Fences fromType(final EmphasisType type) {
 		Args.notNull(type, "Type");
 		final String marker = Args.notNull(type.getMarker(), "Marker");
 		return Fences.between(marker, marker);
 	}
 
-	public Emphasis(EmphasisType type, SpanElement... elements) {
+	public Emphasis(final EmphasisType type, final SpanElement... elements) {
 		super(elements);
 		this.fences = fromType(type);
 	}
 
-	public Emphasis(EmphasisType type, Object... elements) {
+	public Emphasis(final EmphasisType type, final Object... elements) {
 		super(elements);
 		this.fences = fromType(type);
 	}
 
 	@Override
-	public Fences getFences(MarkdownSerializationOptions options) {
+	public Fences getFences(final MarkdownSerializationOptions options) {
 		return fences;
 	}
 

@@ -15,11 +15,11 @@ import de.relimit.commons.markdown.builder.MarkdownSerializableAppender;
 public abstract class ListItemBuilder<P, B extends ListItemBuilder<P, B, BE>, BE extends ListItem>
 		extends BlockElementNodeBuilder<P, B, BE> {
 
-	public ListItemBuilder(BE listItem) {
+	public ListItemBuilder(final BE listItem) {
 		super(listItem);
 	}
 
-	public ListItemBuilder(BE listItem, MarkdownSerializableAppender<P, BE> parentAppender) {
+	public ListItemBuilder(final BE listItem, final MarkdownSerializableAppender<P, BE> parentAppender) {
 		super(listItem, parentAppender);
 	}
 

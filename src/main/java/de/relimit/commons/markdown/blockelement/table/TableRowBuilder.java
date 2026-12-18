@@ -11,7 +11,7 @@ import de.relimit.commons.markdown.span.SpanElementNodeBuilder;
  */
 public class TableRowBuilder<P> extends NodeBuilder<P, TableRowBuilder<P>, TableRow, TableCell> {
 
-	public TableRowBuilder(MarkdownSerializableAppender<P, TableRow> parent) {
+	public TableRowBuilder(final MarkdownSerializableAppender<P, TableRow> parent) {
 		super(new TableRow(), parent);
 	}
 

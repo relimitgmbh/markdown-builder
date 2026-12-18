@@ -6,7 +6,8 @@ import de.relimit.commons.markdown.builder.MarkdownSerializableAppender;
 public class UnorderedListBuilder<P> extends
 		ListBuilder<P, UnorderedListBuilder<P>, UnorderedList, UnorderedListItemBuilder<UnorderedListBuilder<P>>, UnorderedListItem> {
 
-	public UnorderedListBuilder(UnorderedList element, MarkdownSerializableAppender<P, UnorderedList> parentAppender) {
+	public UnorderedListBuilder(final UnorderedList element,
+			final MarkdownSerializableAppender<P, UnorderedList> parentAppender) {
 		super(element, parentAppender);
 	}
 
@@ -15,13 +16,13 @@ public class UnorderedListBuilder<P> extends
 	}
 
 	@Override
-	UnorderedListItem createListItem(Paragraph title) {
+	UnorderedListItem createListItem(final Paragraph title) {
 		return new UnorderedListItem(title);
 	}
 
 	@Override
-	UnorderedListItemBuilder<UnorderedListBuilder<P>> createListItemBuilder(UnorderedListItem listItem,
-			MarkdownSerializableAppender<UnorderedListBuilder<P>, UnorderedListItem> appender) {
+	UnorderedListItemBuilder<UnorderedListBuilder<P>> createListItemBuilder(final UnorderedListItem listItem,
+			final MarkdownSerializableAppender<UnorderedListBuilder<P>, UnorderedListItem> appender) {
 		return new UnorderedListItemBuilder<>(listItem, appender);
 	}
 

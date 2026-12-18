@@ -8,9 +8,9 @@ public enum Display {
 	INLINE_LEFT("inline"),
 	INLINE_RIGHT("inline end");
 
-	private String directive;
+	private final String directive;
 
-	private Display(String directive) {
+	private Display(final String directive) {
 		this.directive = directive;
 	}
 

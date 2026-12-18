@@ -10,12 +10,12 @@ import de.relimit.commons.markdown.builder.MarkdownSerializableAppender;
  */
 public class OrderedListItemBuilder<P> extends ListItemBuilder<P, OrderedListItemBuilder<P>, OrderedListItem> {
 
-	public OrderedListItemBuilder(OrderedListItem listItem,
-			MarkdownSerializableAppender<P, OrderedListItem> parentAppender) {
+	public OrderedListItemBuilder(final OrderedListItem listItem,
+			final MarkdownSerializableAppender<P, OrderedListItem> parentAppender) {
 		super(listItem, parentAppender);
 	}
 
-	public OrderedListItemBuilder(Paragraph title) {
+	public OrderedListItemBuilder(final Paragraph title) {
 		super(new OrderedListItem(title));
 	}
 

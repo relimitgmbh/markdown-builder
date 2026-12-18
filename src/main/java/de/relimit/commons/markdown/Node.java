@@ -29,24 +29,24 @@ public abstract class Node<T extends MarkdownSerializable> extends MarkdownEleme
 
 	protected List<T> elements = new ArrayList<>();
 
-	protected T gateKeep(T element) {
+	protected T gateKeep(final T element) {
 		return element;
 	}
 
-	public final void append(Stream<T> elementStream) {
+	public final void append(final Stream<T> elementStream) {
 		elementStream.map(this::gateKeep).filter(Objects::nonNull).forEach(elements::add);
 		invalidateSerialized();
 	}
 
-	public final void append(Collection<T> elements) {
+	public final void append(final Collection<T> elements) {
 		append(elements.stream());
 	}
 
-	public final void append(T... elements) {
+	public final void append(final T... elements) {
 		append(Arrays.stream(elements));
 	}
 
-	public final void appendAll(Node<T> node) {
+	public final void appendAll(final Node<T> node) {
 		append(node.getElements().stream());
 	}
 

@@ -14,14 +14,15 @@ public class Blockquotes extends MarkdownElement implements BlockElement {
 
 	public static final String QUOTE_INDICATOR = "> ";
 
-	private BlockElement quotedElement;
+	private final BlockElement quotedElement;
 
-	public Blockquotes(BlockElement quotedElement) {
+	public Blockquotes(final BlockElement quotedElement) {
 		this.quotedElement = Args.notNull(quotedElement, "Quoted element");
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		return quotedElement.serializeLines(options).stream().map(s -> QUOTE_INDICATOR + s)
 				/*
 				 * Calling methods might need to manipulate the list. Make sure

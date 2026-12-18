@@ -14,7 +14,7 @@ public interface MarkdownSerializable {
 	 * the document. For example the document might contain foreign types and
 	 * only a custom {@link Stringifier} (set via the options) might know how to
 	 * properly handle those.
-	 * 
+	 *
 	 * @param options
 	 * @return
 	 */
@@ -47,7 +47,7 @@ public interface MarkdownSerializable {
 	 * {@link MarkdownElement#getSerialized(MarkdownSerializationOptions)} or
 	 * the specified fallback if a {@link MarkdownSerializationException}
 	 * occurred.
-	 * 
+	 *
 	 * @param fallback
 	 *            String to return if serialization fails
 	 *

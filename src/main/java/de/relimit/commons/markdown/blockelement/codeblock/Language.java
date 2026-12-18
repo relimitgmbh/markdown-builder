@@ -136,9 +136,9 @@ public enum Language implements CodeBlockLanguage {
 	XSLT("xslt"),
 	YAML("yaml");
 
-	private String name;
+	private final String name;
 
-	private Language(String name) {
+	private Language(final String name) {
 		this.name = name;
 	}
 
