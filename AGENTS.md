@@ -13,8 +13,8 @@
 
 ## Build and examples
 
-- Keep the library compatible with Java 11 and free of runtime dependencies.
-  Run `mvn -B clean test` with JDK 11 from the repository root.
+- Keep the library compatible with Java 21 and free of runtime dependencies.
+  Run `mvn -B clean test` with JDK 21 from the repository root.
 - Check changes to Markdown output against the samples. Whitespace, including
   trailing spaces used for line breaks, can affect rendering.
 - `README.md` is generated. Edit `Samples.java` and `Readme.java` under
@@ -36,4 +36,4 @@ java -cp "$PRETTIFY_HOME/lib/*" de.relimit.prettify.all.cli.PrettifyAllCli --rep
 Omitting paths checks the whole repository. For routine changes, append the
 affected Java paths before committing and check all outgoing Java files before
 pushing. Use `--apply` in place of `--assert` to fix discrepancies. Review
-the clean-ups, repeat the check and run the Java 11 tests before publishing.
+the clean-ups, repeat the check and run the Java 21 tests before publishing.
