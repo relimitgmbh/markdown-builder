@@ -9,6 +9,7 @@ import de.relimit.commons.markdown.MarkdownSerializationException;
 import de.relimit.commons.markdown.Node;
 import de.relimit.commons.markdown.blockelement.quotes.Blockquotes;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
+import de.relimit.commons.markdown.format.TargetFormats;
 import de.relimit.commons.markdown.util.Strings;
 
 public abstract class BlockElementNode extends Node<BlockElement> implements Indentable {
@@ -75,7 +76,11 @@ public abstract class BlockElementNode extends Node<BlockElement> implements Ind
 				 * the blank line in between to get seamless quoting.
 				 */
 				final boolean insertQuote = isQuoted(predecessor) && isQuoted(element);
-				lines.add(getIndent() + (insertQuote ? Blockquotes.QUOTE_INDICATOR : ""));
+				if (options.getTargetFormat() == TargetFormats.DEFAULT) {
+					lines.add(getIndent() + (insertQuote ? Blockquotes.QUOTE_INDICATOR : ""));
+				} else {
+					lines.add(insertQuote ? getIndent() + ">" : "");
+				}
 				// Not the first element
 				lines.addAll(serializeElement(element, options));
 			}

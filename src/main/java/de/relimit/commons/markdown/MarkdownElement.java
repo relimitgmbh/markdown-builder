@@ -4,16 +4,10 @@ import de.relimit.commons.markdown.blockelement.table.TableCell;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
 import de.relimit.commons.markdown.util.Strings;
 
-/**
- * Base implementation of {@link MarkdownSerializable} that provides Caching of
- * the serialized markdown.
- */
+/** Base implementation for line-based Markdown elements. */
 public abstract class MarkdownElement implements LineBased {
 
 	private MarkdownSerializationOptions options;
-
-	// Cache for speed
-	private String serialized;
 
 	@Override
 	public MarkdownSerializationOptions getDefaultoptions() {
@@ -48,29 +42,16 @@ public abstract class MarkdownElement implements LineBased {
 		}
 	}
 
-	/**
-	 * Calls {@link MarkdownElement#serialize()} or directly returns its last
-	 * result from {@link MarkdownElement#serialized}.
-	 *
-	 * @return Markdown as String
-	 * @throws MarkdownSerializationException
-	 *             If unable to generate a markdown String
-	 */
 	@Override
 	public String getSerialized(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
-		if (serialized == null) {
-			serialized = serialize(options);
-		}
-		return serialized;
+		return serialize(options);
 	}
 
 	/**
-	 * Sets {@link MarkdownElement#serialized} to null. The next call to
-	 * {@link MarkdownElement#getSerialized(MarkdownSerializationOptions)} fill
-	 * invoke a fresh serialization.
+	 * Retained for subclasses. Rendered text is now scoped to one
+	 * serialization.
 	 */
 	public void invalidateSerialized() {
-		this.serialized = null;
 	}
 
 	/**

@@ -2,6 +2,7 @@ package de.relimit.commons.markdown.blockelement.list;
 
 import de.relimit.commons.markdown.blockelement.paragraph.Paragraph;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
+import de.relimit.commons.markdown.format.TargetFormats;
 
 public class OrderedListItem extends ListItem {
 
@@ -13,7 +14,7 @@ public class OrderedListItem extends ListItem {
 
 	@Override
 	protected String getMarker(final MarkdownSerializationOptions options) {
-		return ordinal + ".";
+		return (options.getTargetFormat() == TargetFormats.DEFAULT ? ordinal : ordinal + 1) + ".";
 	}
 
 	void setOrdinal(final int ordinal) {

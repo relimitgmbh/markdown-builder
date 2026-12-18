@@ -1,8 +1,12 @@
 package de.relimit.commons.markdown.span.textual;
 
+import java.util.List;
+
 import de.relimit.commons.markdown.Fences;
+import de.relimit.commons.markdown.MarkdownSerializationException;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
 import de.relimit.commons.markdown.configuration.OptionsBuilder;
+import de.relimit.commons.markdown.format.TargetFormats;
 
 public class Code extends Text {
 
@@ -34,6 +38,27 @@ public class Code extends Text {
 	@Override
 	protected Fences getFences(final MarkdownSerializationOptions options) {
 		return options.getCodeFences();
+	}
+
+	@Override
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
+		final Fences fences = getFences(options);
+		if (options.getTargetFormat() == TargetFormats.DEFAULT) {
+			return super.serializeLines(options);
+		}
+		String content = options.stringify(this).replaceAll("\\R", " ");
+		if (options.isTableCell() && options.getTargetFormat().escapeCodePipes()) {
+			content = content.replace("|", "\\|");
+		}
+		if (fences != SAFE_FENCES && fences != COMPACT_FENCES) {
+			return List.of(fences.fence(content));
+		}
+		final String ticks = Fences.backticks(content, fences == SAFE_FENCES ? 3 : 1);
+		final boolean padding = !content.isBlank() && (fences == SAFE_FENCES || content.startsWith("`")
+				|| content.endsWith("`") || (content.startsWith(" ") && content.endsWith(" ")));
+		final String space = padding ? " " : "";
+		return List.of(ticks + space + content + space + ticks);
 	}
 
 	/**

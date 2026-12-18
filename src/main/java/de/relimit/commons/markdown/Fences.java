@@ -39,6 +39,17 @@ public class Fences {
 		}
 	}
 
+	/** A backtick delimiter longer than any run in the content. */
+	public static String backticks(final String content, final int minimum) {
+		int length = minimum;
+		int run = 0;
+		for (int index = 0; index < content.length(); index++) {
+			run = content.charAt(index) == '`' ? run + 1 : 0;
+			length = Math.max(length, run + 1);
+		}
+		return "`".repeat(length);
+	}
+
 	public static final Fences between(final String leftFence, final String rightFence) {
 		return new Fences(leftFence, rightFence);
 	}
