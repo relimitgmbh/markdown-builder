@@ -20,8 +20,7 @@ public Document paragraphs() {
 	return Document.start()
 			.paragraph("This is a paragraph containing plain text. Line breaks \n"
 					+ "will lead to new lines \nwithin the paragraph.") //
-			.paragraph("This is the second paragraph. It is separated from " //
-					+ "the previous one by a blank line.") //
+			.append(MD.paragraph("Paragraph ", 2, " follows a ", MD.bold("blank line"), ".")) //
 			.build();
 }
 ```
@@ -33,7 +32,7 @@ This is a paragraph containing plain text. Line breaks
 will lead to new lines   
 within the paragraph.
 
-This is the second paragraph. It is separated from the previous one by a blank line.
+Paragraph 2 follows a **blank line**.
 ```
 
 ### Rendered
@@ -42,7 +41,7 @@ This is a paragraph containing plain text. Line breaks
 will lead to new lines   
 within the paragraph.
 
-This is the second paragraph. It is separated from the previous one by a blank line.
+Paragraph 2 follows a **blank line**.
 
 Emphasis
 --------
@@ -433,7 +432,7 @@ public Document escaping() {
 			.plainText("Markdown characters are automatically escaped by "
 					+ "default. This means that characters like * or # "
 					+ "are not rendered as emphasis. Paths like c:\\temp\\foo.bar " //
-					+ "are safe. The ")
+					+ "are safe. A pipe | in plain text stays inside its table cell. The ")
 			.code(Escaper.class).plainText(" can be configured via ") //
 			.code(MarkdownSerializationOptions.class).plainText(".") //
 			.end() // end paragraph
@@ -444,12 +443,12 @@ public Document escaping() {
 ### Markdown
 
 ```markdown
-Markdown characters are automatically escaped by default\. This means that characters like \* or \# are not rendered as emphasis\. Paths like c:\\temp\\foo\.bar are safe\. The ``` Escaper ``` can be configured via ``` MarkdownSerializationOptions ```\.
+Markdown characters are automatically escaped by default\. This means that characters like \* or \# are not rendered as emphasis\. Paths like c:\\temp\\foo\.bar are safe\. A pipe \| in plain text stays inside its table cell\. The ``` Escaper ``` can be configured via ``` MarkdownSerializationOptions ```\.
 ```
 
 ### Rendered
 
-Markdown characters are automatically escaped by default. This means that characters like * or # are not rendered as emphasis. Paths like c:\temp\foo.bar are safe. The ``` Escaper ``` can be configured via ``` MarkdownSerializationOptions ```.
+Markdown characters are automatically escaped by default. This means that characters like * or # are not rendered as emphasis. Paths like c:\temp\foo.bar are safe. A pipe | in plain text stays inside its table cell. The ``` Escaper ``` can be configured via ``` MarkdownSerializationOptions ```.
 
 Links
 -----
@@ -562,7 +561,7 @@ public Table md() {
 	return new TableBuilder<Void>() //
 			.append(row("Heading 1", "Heading 2")) //
 			.append(row("Cell 1.1", "Cell 1.2")) //
-			.append(row(cell("Cell 2.1"), cell(italic("Cell 2.2")))) //
+			.append(row(cell("Cell 2.1"), italic("Cell 2.2"))) //
 			.build();
 }
 ```
