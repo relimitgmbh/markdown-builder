@@ -2,6 +2,7 @@ package de.relimit.commons.markdown.blockelement.table;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -10,6 +11,9 @@ import de.relimit.commons.markdown.MarkdownSerializationException;
 import de.relimit.commons.markdown.Node;
 import de.relimit.commons.markdown.blockelement.BlockElement;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
+import de.relimit.commons.markdown.format.MarkdownFeature;
+import de.relimit.commons.markdown.format.TargetFormat;
+import de.relimit.commons.markdown.format.TargetFormats;
 import de.relimit.commons.markdown.util.Args;
 import de.relimit.commons.markdown.util.Strings;
 
@@ -27,11 +31,38 @@ public class Table extends Node<TableRow> implements BlockElement {
 
 	private int minimumColumnWidth = DEFAULT_MINIMUM_COLUMN_WIDTH;
 
-	private TableMetrics tableMetrics;
+	/** Carry one measured layout through the public row serialization hook. */
+	static final class RowOptions extends MarkdownSerializationOptions {
+		final TableMetrics metrics;
+
+		RowOptions(final MarkdownSerializationOptions options, final TableMetrics metrics) {
+			super(options);
+			this.metrics = metrics;
+		}
+	}
 
 	public static class TableMetrics {
 
 		private final Map<Integer, Integer> columnWidths;
+
+		// Measure and emit exactly the same text, even with a stateful stringifier.
+		private final Map<TableCell, String> values = new IdentityHashMap<>();
+
+		String value(final TableCell cell, final MarkdownSerializationOptions options)
+				throws MarkdownSerializationException {
+			if (!values.containsKey(cell)) {
+				values.put(cell, cell.serialize(options));
+			}
+			return values.get(cell);
+		}
+
+		void measure(final TableRow row, final MarkdownSerializationOptions options)
+				throws MarkdownSerializationException {
+			int index = 0;
+			for (final TableCell cell : row.getElements()) {
+				columnWidths.merge(index++, value(cell, options).length(), Integer::max);
+			}
+		}
 
 		public TableMetrics(final Map<Integer, Integer> columnWidths) {
 			this.columnWidths = columnWidths;
@@ -63,41 +94,67 @@ public class Table extends Node<TableRow> implements BlockElement {
 	}
 
 	TableMetrics getTableMetrics(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
-		if (tableMetrics == null) {
-			tableMetrics = calculateTableMetrics(options);
+		final TableMetrics metrics = new TableMetrics(new HashMap<>());
+		for (final TableRow row : elements) {
+			metrics.measure(row, options);
 		}
-		return tableMetrics;
+		if (options.getTargetFormat() != TargetFormats.DEFAULT) {
+			final int minimum = Math.max(1, minimumColumnWidth);
+			metrics.getColumnWidths().replaceAll((column, width) -> Math.max(width, minimum));
+		}
+		return metrics;
 	}
 
 	@Override
 	public List<String> serializeLines(final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
+		if (elements.isEmpty()) {
+			return new ArrayList<>();
+		}
+		final TargetFormat target = options.getTargetFormat();
+		if (!target.supports(MarkdownFeature.TABLES) && options.useFallback(MarkdownFeature.TABLES, "a list of rows")) {
+			return asList(options);
+		}
+		final TableMetrics metrics = getTableMetrics(options);
 		final List<String> lines = new ArrayList<>();
-		int index = 0;
-		for (final TableRow row : elements) {
-			appendTo(options, lines, row, index);
-			index++;
+		final boolean addHeader = !firstRowIsHeader && !target.supports(MarkdownFeature.HEADERLESS_TABLES)
+				&& options.useFallback(MarkdownFeature.HEADERLESS_TABLES, "an empty header row");
+		if (addHeader) {
+			lines.add(new TableRow().format(options, metrics));
+		}
+		final RowOptions rowOptions = new RowOptions(options, metrics);
+		if (!firstRowIsHeader) {
+			lines.add(generateHeaderSeparator(rowOptions));
+		}
+		for (int index = 0; index < elements.size(); index++) {
+			lines.addAll(elements.get(index).serializeLines(rowOptions));
+			if (index == 0 && firstRowIsHeader) {
+				lines.add(generateHeaderSeparator(rowOptions));
+			}
 		}
 		return lines;
 	}
 
-	private void appendTo(final MarkdownSerializationOptions options, final List<String> lines, final TableRow row,
-			final int index) throws MarkdownSerializationException {
-		final boolean isFirstRow = index == 0;
-		if (isFirstRow && !firstRowIsHeader) {
-			lines.add(generateHeaderSeparator(options));
+	private List<String> asList(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
+		final List<String> lines = new ArrayList<>();
+		for (final TableRow row : elements) {
+			final List<String> values = new ArrayList<>();
+			for (final TableCell cell : row.getElements()) {
+				values.add(String.join(" ", cell.serializeLines(options)));
+			}
+			final String content = String.join(" / ", values);
+			lines.add(firstRowIsHeader && lines.isEmpty() ? "- **" + content + "**" : "- " + content);
 		}
-
-		lines.addAll(row.serializeLines(options));
-
-		if (isFirstRow && firstRowIsHeader) {
-			lines.add(generateHeaderSeparator(options));
-		}
+		return lines;
 	}
 
 	public String generateHeaderSeparator(final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
-		final TableMetrics metrics = getTableMetrics(options);
+		return generateHeaderSeparator(options,
+				options instanceof RowOptions row ? row.metrics : getTableMetrics(options));
+	}
+
+	private String generateHeaderSeparator(final MarkdownSerializationOptions options, final TableMetrics metrics) {
 		final Map<Integer, Integer> columnWidths = metrics.getColumnWidths();
 
 		final StringBuilder sb = new StringBuilder();
@@ -134,22 +191,6 @@ public class Table extends Node<TableRow> implements BlockElement {
 			}
 		}
 		return sb.toString();
-	}
-
-	private TableMetrics calculateTableMetrics(final MarkdownSerializationOptions options)
-			throws MarkdownSerializationException {
-		final Map<Integer, Integer> columnWidths = new HashMap<>();
-
-		for (final TableRow row : elements) {
-			final List<Integer> widths = row.getCellWidths(options);
-			int columnIndex = 0;
-			for (final int width : widths) {
-				columnWidths.merge(columnIndex, width, Integer::max);
-				columnIndex++;
-			}
-		}
-
-		return new TableMetrics(columnWidths);
 	}
 
 	public Alignment getAlignment(final int columnIndex) {
@@ -214,23 +255,10 @@ public class Table extends Node<TableRow> implements BlockElement {
 	}
 
 	Optional<TableRow> getHeaderRow() {
-		if (elements.isEmpty()) {
+		if (!firstRowIsHeader || elements.isEmpty()) {
 			return Optional.empty();
 		}
 		return Optional.of(elements.get(0));
-	}
-
-	@Override
-	public void invalidateSerialized() {
-		super.invalidateSerialized();
-		for (final TableRow row : elements) {
-			row.invalidateSerialized();
-		}
-		/*
-		 * Not very efficient as the metrics need to be recalculated but will do
-		 * for now
-		 */
-		this.tableMetrics = null;
 	}
 
 }

@@ -8,6 +8,8 @@ import de.relimit.commons.markdown.converter.ConfigurableEscaper;
 import de.relimit.commons.markdown.converter.ConfigurableStringifier;
 import de.relimit.commons.markdown.converter.Escaper;
 import de.relimit.commons.markdown.converter.Stringifier;
+import de.relimit.commons.markdown.format.TargetFormat;
+import de.relimit.commons.markdown.format.UnsupportedFeaturePolicy;
 import de.relimit.commons.markdown.span.textual.Textual;
 
 public class OptionsBuilder {
@@ -72,6 +74,21 @@ public class OptionsBuilder {
 
 	public OptionsBuilder defaultEscaper(final Escaper escaper) {
 		getConfigurablEscaper().registerDefault(escaper);
+		return this;
+	}
+
+	public OptionsBuilder targetFormat(final TargetFormat target) {
+		options.setTargetFormat(target);
+		return this;
+	}
+
+	public OptionsBuilder unsupportedFeaturePolicy(final UnsupportedFeaturePolicy policy) {
+		options.setUnsupportedFeaturePolicy(policy);
+		return this;
+	}
+
+	public OptionsBuilder inlineHtml(final boolean allowed) {
+		options.setInlineHtml(allowed);
 		return this;
 	}
 

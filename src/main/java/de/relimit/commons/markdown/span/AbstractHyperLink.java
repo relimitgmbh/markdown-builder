@@ -6,6 +6,7 @@ import java.util.List;
 import de.relimit.commons.markdown.MarkdownElement;
 import de.relimit.commons.markdown.MarkdownSerializationException;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
+import de.relimit.commons.markdown.format.TargetFormats;
 import de.relimit.commons.markdown.span.textual.PlainText;
 import de.relimit.commons.markdown.span.textual.Textual;
 
@@ -40,10 +41,13 @@ public abstract class AbstractHyperLink extends MarkdownElement implements Textu
 
 	protected String serializeLink(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		final StringBuilder sb = new StringBuilder();
-		final String text = options.stringify(this);
+		final String text = options.getTargetFormat() != TargetFormats.DEFAULT
+				&& stringifyable instanceof SpanElement label ? label.serialize(options) : options.stringify(this);
 		sb.append("[").append(text).append("]");
-		// For now always assume the URL is well-formed.
-		sb.append("(").append(url).append(")");
+		final String destination = options.getTargetFormat() == TargetFormats.DEFAULT ? url
+				: url.replace(" ", "%20").replace("(", "%28").replace(")", "%29").replace("|", "%7C")
+						.replace("<", "%3C").replace(">", "%3E").replace("\n", "%0A").replace("\r", "%0D");
+		sb.append("(").append(destination).append(")");
 		return sb.toString();
 	}
 

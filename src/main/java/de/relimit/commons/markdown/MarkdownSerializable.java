@@ -2,6 +2,8 @@ package de.relimit.commons.markdown;
 
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
 import de.relimit.commons.markdown.converter.Stringifier;
+import de.relimit.commons.markdown.format.RenderingResult;
+import de.relimit.commons.markdown.format.TargetFormat;
 
 public interface MarkdownSerializable {
 
@@ -43,6 +45,26 @@ public interface MarkdownSerializable {
 	String serialize(MarkdownSerializationOptions options) throws MarkdownSerializationException;
 
 	/**
+	 * Select a target while retaining this document's configured conversions
+	 * and preferences.
+	 */
+	default String serialize(final TargetFormat target) throws MarkdownSerializationException {
+		final MarkdownSerializationOptions options = getDefaultoptions().copy();
+		options.setTargetFormat(target);
+		return serialize(options);
+	}
+
+	default RenderingResult render(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
+		return options.render(this);
+	}
+
+	default RenderingResult render(final TargetFormat target) throws MarkdownSerializationException {
+		final MarkdownSerializationOptions options = getDefaultoptions().copy();
+		options.setTargetFormat(target);
+		return render(options);
+	}
+
+	/**
 	 * Returns the result of
 	 * {@link MarkdownElement#getSerialized(MarkdownSerializationOptions)} or
 	 * the specified fallback if a {@link MarkdownSerializationException}
@@ -56,8 +78,7 @@ public interface MarkdownSerializable {
 	String getSerialized(MarkdownSerializationOptions options, String fallback);
 
 	/**
-	 * Calls {@link MarkdownElement#serialize()} or directly returns its last
-	 * result from {@link MarkdownElement#serialized}.
+	 * Serializes with the supplied options.
 	 *
 	 * @return Markdown as String
 	 * @throws MarkdownSerializationException

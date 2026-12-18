@@ -23,7 +23,7 @@ public class Blockquotes extends MarkdownElement implements BlockElement {
 	@Override
 	public List<String> serializeLines(final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
-		return quotedElement.serializeLines(options).stream().map(s -> QUOTE_INDICATOR + s)
+		return quotedElement.serializeLines(options.forNestedBlock()).stream().map(s -> QUOTE_INDICATOR + s)
 				/*
 				 * Calling methods might need to manipulate the list. Make sure
 				 * it is an ArrayList.

@@ -1,9 +1,11 @@
 package de.relimit.commons.markdown.blockelement.table;
 
+import java.util.List;
+
 import de.relimit.commons.markdown.Fences;
-import de.relimit.commons.markdown.MarkdownElement;
 import de.relimit.commons.markdown.MarkdownSerializationException;
 import de.relimit.commons.markdown.configuration.MarkdownSerializationOptions;
+import de.relimit.commons.markdown.format.MarkdownFeature;
 import de.relimit.commons.markdown.span.SpanElement;
 import de.relimit.commons.markdown.span.SpanElementNode;
 
@@ -40,7 +42,13 @@ public class TableCell extends SpanElementNode {
 	 */
 	@Override
 	public String serialize(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
-		return MarkdownElement.serialize(this, options, options.getTableCellLineSeparator());
+		final List<String> lines = serializeLines(options.forTableCell());
+		String separator = options.getTableCellLineSeparator();
+		if (lines.size() > 1 && DEFAULT_TABLE_CELL_LINE_SEPARATOR.equals(separator) && !options.allowsInlineHtml()
+				&& options.useFallback(MarkdownFeature.INLINE_HTML, "a space between table cell lines")) {
+			separator = " ";
+		}
+		return String.join(separator, lines);
 	}
 
 	/**
@@ -52,22 +60,6 @@ public class TableCell extends SpanElementNode {
 	@Override
 	protected String getEndOfLineCharacters() {
 		return "";
-	}
-
-	/**
-	 * Returns the width of this cell in characters. Unfortunately in order to
-	 * get the width there is no practical option than to serialize its content.
-	 * To minimize the impact on performance we use
-	 * {@link #getSerialized(MarkdownSerializationOptions)} which caches the
-	 * result of the serialization. Consecutive calls to this method should in
-	 * effect just be a call to {@link String#length()}.
-	 *
-	 * @param options
-	 * @return The width of the cell's serialized content
-	 * @throws MarkdownSerializationException
-	 */
-	int getCellWidth(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
-		return getSerialized(options).length();
 	}
 
 }
