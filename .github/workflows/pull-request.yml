@@ -1,0 +1,31 @@
+name: Pull request checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Java 21 build, tests and README
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build and test
+        run: mvn -B -ntp clean verify
+
+      - name: Check generated README
+        run: |
+          # The generator can return successfully without writing a file.
+          mv README.md target/README.committed.md
+          java -cp "target/test-classes:target/classes" de.relimit.commons.markdown.Readme
+          diff -u target/README.committed.md README.md
