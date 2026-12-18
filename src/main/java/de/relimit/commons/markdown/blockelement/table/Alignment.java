@@ -11,7 +11,7 @@ public enum Alignment {
 	 */
 	NEUTRAL;
 
-	public static final IllegalArgumentException illegalAlignment(Alignment alignment) {
+	public static final IllegalArgumentException illegalAlignment(final Alignment alignment) {
 		return new IllegalArgumentException(
 				"Unknown " + Alignment.class.getSimpleName() + ": " + alignment.name() + ".");
 	}

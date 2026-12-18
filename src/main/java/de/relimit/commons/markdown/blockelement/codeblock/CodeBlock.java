@@ -18,13 +18,13 @@ public class CodeBlock extends MarkdownElement implements BlockElement, Textual 
 
 	private CodeBlockLanguage language;
 
-	private Object stringifyable;
+	private final Object stringifyable;
 
-	public CodeBlock(Object strigyfiable) {
+	public CodeBlock(final Object strigyfiable) {
 		this.stringifyable = strigyfiable;
 	}
 
-	public CodeBlock(Object strigyfiable, CodeBlockLanguage language) {
+	public CodeBlock(final Object strigyfiable, final CodeBlockLanguage language) {
 		this(strigyfiable);
 		this.language = language;
 	}
@@ -43,7 +43,8 @@ public class CodeBlock extends MarkdownElement implements BlockElement, Textual 
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		// TODO escape?
 		final String code = options.stringify(this);
 		if (code.isBlank()) {
@@ -57,7 +58,7 @@ public class CodeBlock extends MarkdownElement implements BlockElement, Textual 
 		return lines;
 	}
 
-	public void setLanguage(CodeBlockLanguage language) {
+	public void setLanguage(final CodeBlockLanguage language) {
 		this.language = language;
 		invalidateSerialized();
 	}

@@ -6,11 +6,11 @@ public class Fences {
 
 	private static final Fences NONE = new Fences(null, null);
 
-	private String leading;
+	private final String leading;
 
-	private String trailing;
+	private final String trailing;
 
-	private Fences(String leading, String trailing) {
+	private Fences(final String leading, final String trailing) {
 		this.leading = leading;
 		this.trailing = trailing;
 	}
@@ -23,7 +23,7 @@ public class Fences {
 		return Optional.ofNullable(trailing);
 	}
 
-	public String fence(String string) {
+	public String fence(final String string) {
 		final int b = (leading != null ? 2 : 0) + (trailing != null ? 1 : 0);
 		switch (b) {
 		case 0:
@@ -39,15 +39,15 @@ public class Fences {
 		}
 	}
 
-	public static final Fences between(String leftFence, String rightFence) {
+	public static final Fences between(final String leftFence, final String rightFence) {
 		return new Fences(leftFence, rightFence);
 	}
 
-	public static final Fences rightOf(String leftFence) {
+	public static final Fences rightOf(final String leftFence) {
 		return new Fences(leftFence, null);
 	}
 
-	public static final Fences leftOf(String rightFence) {
+	public static final Fences leftOf(final String rightFence) {
 		return new Fences(null, rightFence);
 	}
 

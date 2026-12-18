@@ -40,17 +40,17 @@ import de.relimit.commons.markdown.util.Strings;
  */
 public abstract class NestableBuilder<P, B extends NestableBuilder<P, B, BE>, BE extends MarkdownSerializable> {
 
-	private MarkdownSerializableAppender<P, BE> parent;
+	private final MarkdownSerializableAppender<P, BE> parent;
 
-	private BE element;
+	private final BE element;
 
 	/**
 	 * Use this to run the builder in stand alone mode.
-	 * 
+	 *
 	 * @param element
 	 */
 	@SuppressWarnings("unchecked")
-	public NestableBuilder(BE element) {
+	public NestableBuilder(final BE element) {
 		/*
 		 * Stand alone scenario: Assume this builder and the parent are
 		 * identical. Set a parent appender that does nothing and just returns
@@ -62,18 +62,18 @@ public abstract class NestableBuilder<P, B extends NestableBuilder<P, B, BE>, BE
 
 	/**
 	 * Use this to run the builder in nested mode.
-	 * 
+	 *
 	 * @param element
 	 * @param parentAppender
 	 */
-	public NestableBuilder(BE element, MarkdownSerializableAppender<P, BE> parent) {
+	public NestableBuilder(final BE element, final MarkdownSerializableAppender<P, BE> parent) {
 		this.parent = parent;
 		this.element = element;
 	}
 
 	/**
 	 * For method chaining.
-	 * 
+	 *
 	 * @return
 	 */
 	abstract protected B getBuilder();
@@ -105,11 +105,11 @@ public abstract class NestableBuilder<P, B extends NestableBuilder<P, B, BE>, BE
 	 * the {@link MarkdownSerializable}. For example the element might contain
 	 * foreign types and only a custom {@link Stringifier} (set via the options)
 	 * might know how to properly handle those.
-	 * 
+	 *
 	 * @param options
 	 * @return
 	 */
-	public B defaultOptions(MarkdownSerializationOptions options) {
+	public B defaultOptions(final MarkdownSerializationOptions options) {
 		getElement().setDefaultOptions(options);
 		return getBuilder();
 	}

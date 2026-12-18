@@ -14,20 +14,20 @@ public class TableCell extends SpanElementNode {
 	public TableCell() {
 	}
 
-	public TableCell(SpanElement element) {
+	public TableCell(final SpanElement element) {
 		super(element);
 	}
 
-	public TableCell(SpanElement... elements) {
+	public TableCell(final SpanElement... elements) {
 		super(elements);
 	}
 
-	public TableCell(Object... stringifyable) {
+	public TableCell(final Object... stringifyable) {
 		super(stringifyable);
 	}
 
 	@Override
-	public Fences getFences(MarkdownSerializationOptions options) {
+	public Fences getFences(final MarkdownSerializationOptions options) {
 		return Fences.none();
 	}
 
@@ -39,7 +39,7 @@ public class TableCell extends SpanElementNode {
 	 * (<code>System.lineSeparator()</code> by default).
 	 */
 	@Override
-	public String serialize(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public String serialize(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		return MarkdownElement.serialize(this, options, options.getTableCellLineSeparator());
 	}
 
@@ -61,12 +61,12 @@ public class TableCell extends SpanElementNode {
 	 * {@link #getSerialized(MarkdownSerializationOptions)} which caches the
 	 * result of the serialization. Consecutive calls to this method should in
 	 * effect just be a call to {@link String#length()}.
-	 * 
+	 *
 	 * @param options
 	 * @return The width of the cell's serialized content
 	 * @throws MarkdownSerializationException
 	 */
-	int getCellWidth(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	int getCellWidth(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		return getSerialized(options).length();
 	}
 

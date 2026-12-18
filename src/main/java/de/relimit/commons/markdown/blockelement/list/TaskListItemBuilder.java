@@ -10,11 +10,12 @@ import de.relimit.commons.markdown.builder.MarkdownSerializableAppender;
  */
 public class TaskListItemBuilder<P> extends ListItemBuilder<P, TaskListItemBuilder<P>, TaskListItem> {
 
-	public TaskListItemBuilder(TaskListItem listItem, MarkdownSerializableAppender<P, TaskListItem> parentAppender) {
+	public TaskListItemBuilder(final TaskListItem listItem,
+			final MarkdownSerializableAppender<P, TaskListItem> parentAppender) {
 		super(listItem, parentAppender);
 	}
 
-	public TaskListItemBuilder(Paragraph title) {
+	public TaskListItemBuilder(final Paragraph title) {
 		super(new TaskListItem(title, false));
 	}
 
@@ -26,7 +27,7 @@ public class TaskListItemBuilder<P> extends ListItemBuilder<P, TaskListItemBuild
 		return completed(true);
 	}
 
-	public TaskListItemBuilder<P> completed(boolean completed) {
+	public TaskListItemBuilder<P> completed(final boolean completed) {
 		getElement().setCompleted(completed);
 		return this;
 	}

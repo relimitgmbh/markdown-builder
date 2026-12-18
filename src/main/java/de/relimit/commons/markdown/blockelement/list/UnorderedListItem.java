@@ -7,12 +7,12 @@ public class UnorderedListItem extends ListItem {
 
 	public static final String UNORDERED_LIST_ITEM_MARKER = "*";
 
-	public UnorderedListItem(Paragraph title) {
+	public UnorderedListItem(final Paragraph title) {
 		super(title);
 	}
 
 	@Override
-	protected String getMarker(MarkdownSerializationOptions options) {
+	protected String getMarker(final MarkdownSerializationOptions options) {
 		return UNORDERED_LIST_ITEM_MARKER;
 	}
 

@@ -21,7 +21,7 @@ public abstract class AbstractList<T extends MarkedBlockElementNode> extends Nod
 	}
 
 	@Override
-	public void setIndentationLevel(int indentationLevel) {
+	public void setIndentationLevel(final int indentationLevel) {
 		this.indentationLevel = indentationLevel;
 		for (final T listItem : elements) {
 			listItem.setIndentationLevel(1);
@@ -30,7 +30,8 @@ public abstract class AbstractList<T extends MarkedBlockElementNode> extends Nod
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		// For speed
 		if (elements.size() == 1) {
 			return elements.get(0).serializeLines(options);

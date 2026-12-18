@@ -24,7 +24,7 @@ public abstract class MarkdownElement implements LineBased {
 	}
 
 	@Override
-	public void setDefaultOptions(MarkdownSerializationOptions options) {
+	public void setDefaultOptions(final MarkdownSerializationOptions options) {
 		this.options = options;
 	}
 
@@ -33,14 +33,14 @@ public abstract class MarkdownElement implements LineBased {
 	 * {@link MarkdownElement#getSerialized(MarkdownSerializationOptions)} or
 	 * the specified fallback if a {@link MarkdownSerializationException}
 	 * occurred.
-	 * 
+	 *
 	 * @param fallback
 	 *            String to return if serialization fails
 	 *
 	 * @return Markdown as String or specified fallback
 	 */
 	@Override
-	public String getSerialized(MarkdownSerializationOptions options, String fallback) {
+	public String getSerialized(final MarkdownSerializationOptions options, final String fallback) {
 		try {
 			return getSerialized(options);
 		} catch (final MarkdownSerializationException e) {
@@ -57,7 +57,7 @@ public abstract class MarkdownElement implements LineBased {
 	 *             If unable to generate a markdown String
 	 */
 	@Override
-	public String getSerialized(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public String getSerialized(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		if (serialized == null) {
 			serialized = serialize(options);
 		}
@@ -81,14 +81,14 @@ public abstract class MarkdownElement implements LineBased {
 	 *             If unable to generate a markdown String
 	 */
 	@Override
-	public String serialize(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public String serialize(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		return serialize(this, options, options.getLineSeparator());
 	}
 
 	/**
 	 * To to be able to alter the line break for {@link TableCell}s but still
 	 * use the same code for all {@link MarkdownSerializable}s.
-	 * 
+	 *
 	 * @param serializable
 	 * @param options
 	 * @param lineBreak
@@ -100,8 +100,8 @@ public abstract class MarkdownElement implements LineBased {
 	 * @return
 	 * @throws MarkdownSerializationException
 	 */
-	protected static String serialize(MarkdownElement serializable, MarkdownSerializationOptions options,
-			String lineBreak) throws MarkdownSerializationException {
+	protected static String serialize(final MarkdownElement serializable, final MarkdownSerializationOptions options,
+			final String lineBreak) throws MarkdownSerializationException {
 		final StringBuilder sb = new StringBuilder();
 		boolean isFirst = true;
 		for (final String line : serializable.serializeLines(options)) {

@@ -21,7 +21,7 @@ public class TableRow extends Node<TableCell> {
 	public TableRow() {
 	}
 
-	public TableRow(List<TableCell> columns) {
+	public TableRow(final List<TableCell> columns) {
 		columns.forEach(this::append);
 	}
 
@@ -42,7 +42,7 @@ public class TableRow extends Node<TableCell> {
 	}
 
 	@Override
-	protected TableCell gateKeep(TableCell element) {
+	protected TableCell gateKeep(final TableCell element) {
 		if (roomForMore()) {
 			return element;
 		}
@@ -53,7 +53,7 @@ public class TableRow extends Node<TableCell> {
 		return Optional.ofNullable(parent);
 	}
 
-	void setParent(Table parent) {
+	void setParent(final Table parent) {
 		this.parent = parent;
 		if (overflow()) {
 			final int columnLimit = getColumnLimit()
@@ -63,7 +63,7 @@ public class TableRow extends Node<TableCell> {
 		invalidateSerialized();
 	}
 
-	Alignment getAlignment(int columnIndex, Alignment override) {
+	Alignment getAlignment(final int columnIndex, final Alignment override) {
 		return getParent().map(parent -> parent.getAlignment(columnIndex, override)).orElse(override);
 	}
 
@@ -73,12 +73,13 @@ public class TableRow extends Node<TableCell> {
 	 * from the table might contain more cells (columns) than this row actually
 	 * has. In that case these non existing trailing cells need to be rendered
 	 * as blank cells.
-	 * 
+	 *
 	 * @param options
 	 * @return
 	 * @throws MarkdownSerializationException
 	 */
-	Map<Integer, Integer> getColumnWidths(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	Map<Integer, Integer> getColumnWidths(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		if (parent != null) {
 			return parent.getTableMetrics(options).getColumnWidths();
 		}
@@ -91,7 +92,8 @@ public class TableRow extends Node<TableCell> {
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		final Map<Integer, Integer> columnWidths = getColumnWidths(options);
 
 		final StringBuilder sb = new StringBuilder();
@@ -118,7 +120,7 @@ public class TableRow extends Node<TableCell> {
 		return lines;
 	}
 
-	public TableCell getCell(int index) {
+	public TableCell getCell(final int index) {
 		return elements.get(index);
 	}
 
@@ -126,12 +128,12 @@ public class TableRow extends Node<TableCell> {
 	 * Returns a list of the widths of the cells in this row. See
 	 * {@link TableCell#getCellWidth(MarkdownSerializationOptions)} on a note on
 	 * performance.
-	 * 
+	 *
 	 * @param options
 	 * @return the widths of the cells in this row
 	 * @throws MarkdownSerializationException
 	 */
-	List<Integer> getCellWidths(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	List<Integer> getCellWidths(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		final List<Integer> widths = new ArrayList<>();
 		for (final TableCell cell : elements) {
 			widths.add(cell.getCellWidth(options));

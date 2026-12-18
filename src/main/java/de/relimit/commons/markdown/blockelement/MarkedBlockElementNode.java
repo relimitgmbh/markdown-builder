@@ -36,9 +36,9 @@ public abstract class MarkedBlockElementNode<TITLE extends BlockElement> extends
 	 * >>>>>>>>Second child<br>
 	 * >>>>>>>>Third child<br>
 	 * </p>
-	 * 
+	 *
 	 */
-	protected MarkedBlockElementNode(TITLE title) {
+	protected MarkedBlockElementNode(final TITLE title) {
 		super(1);
 		setTitle(title);
 	}
@@ -48,7 +48,7 @@ public abstract class MarkedBlockElementNode<TITLE extends BlockElement> extends
 	protected abstract String getMarker(MarkdownSerializationOptions options);
 
 	@Override
-	protected BlockElement gateKeep(BlockElement element) {
+	protected BlockElement gateKeep(final BlockElement element) {
 		final Class<TITLE> titleClass = getTitleClass();
 		if (elements.isEmpty() && !titleClass.isAssignableFrom(element.getClass())) {
 			throw new IllegalArgumentException("The first block element added to a " + getClass().getSimpleName()
@@ -57,7 +57,7 @@ public abstract class MarkedBlockElementNode<TITLE extends BlockElement> extends
 		return element;
 	}
 
-	public void setTitle(TITLE title) {
+	public void setTitle(final TITLE title) {
 		Args.notNull(title, "title");
 		if (elements.isEmpty()) {
 			elements.add(title);
@@ -67,7 +67,7 @@ public abstract class MarkedBlockElementNode<TITLE extends BlockElement> extends
 	}
 
 	@Override
-	protected List<String> serializeFirstElement(BlockElement element, MarkdownSerializationOptions options)
+	protected List<String> serializeFirstElement(final BlockElement element, final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
 		/*
 		 * Special handling of the list item header paragraph. Its lines are

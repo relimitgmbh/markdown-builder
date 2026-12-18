@@ -26,7 +26,7 @@ public class ConfigurableEscaper extends ConfigurableConverter<Escaper, Textual>
 	}
 
 	@Override
-	public String escape(Textual element, Object stringifyable, String stringified) {
+	public String escape(final Textual element, final Object stringifyable, final String stringified) {
 		final Escaper escaper = forClass(element.getClass());
 		return escaper.escape(element, stringifyable, stringified);
 	}

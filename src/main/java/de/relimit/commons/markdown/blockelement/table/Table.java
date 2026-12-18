@@ -21,7 +21,7 @@ public class Table extends Node<TableRow> implements BlockElement {
 
 	private Alignment defaultAlignment;
 
-	private Map<Integer, Alignment> alignments;
+	private final Map<Integer, Alignment> alignments;
 
 	private boolean firstRowIsHeader;
 
@@ -31,9 +31,9 @@ public class Table extends Node<TableRow> implements BlockElement {
 
 	public static class TableMetrics {
 
-		private Map<Integer, Integer> columnWidths;
+		private final Map<Integer, Integer> columnWidths;
 
-		public TableMetrics(Map<Integer, Integer> columnWidths) {
+		public TableMetrics(final Map<Integer, Integer> columnWidths) {
 			this.columnWidths = columnWidths;
 		}
 
@@ -48,12 +48,12 @@ public class Table extends Node<TableRow> implements BlockElement {
 		firstRowIsHeader = true;
 	}
 
-	public Table(List<TableRow> rows) {
+	public Table(final List<TableRow> rows) {
 		this();
 		rows.forEach(this::append);
 	}
 
-	public Table(List<TableRow> rows, Alignment... alignments) {
+	public Table(final List<TableRow> rows, final Alignment... alignments) {
 		this(rows);
 		int index = 0;
 		for (final Alignment alignment : alignments) {
@@ -62,7 +62,7 @@ public class Table extends Node<TableRow> implements BlockElement {
 		}
 	}
 
-	TableMetrics getTableMetrics(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	TableMetrics getTableMetrics(final MarkdownSerializationOptions options) throws MarkdownSerializationException {
 		if (tableMetrics == null) {
 			tableMetrics = calculateTableMetrics(options);
 		}
@@ -70,7 +70,8 @@ public class Table extends Node<TableRow> implements BlockElement {
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		final List<String> lines = new ArrayList<>();
 		int index = 0;
 		for (final TableRow row : elements) {
@@ -80,8 +81,8 @@ public class Table extends Node<TableRow> implements BlockElement {
 		return lines;
 	}
 
-	private void appendTo(MarkdownSerializationOptions options, List<String> lines, TableRow row, int index)
-			throws MarkdownSerializationException {
+	private void appendTo(final MarkdownSerializationOptions options, final List<String> lines, final TableRow row,
+			final int index) throws MarkdownSerializationException {
 		final boolean isFirstRow = index == 0;
 		if (isFirstRow && !firstRowIsHeader) {
 			lines.add(generateHeaderSeparator(options));
@@ -94,7 +95,8 @@ public class Table extends Node<TableRow> implements BlockElement {
 		}
 	}
 
-	public String generateHeaderSeparator(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public String generateHeaderSeparator(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		final TableMetrics metrics = getTableMetrics(options);
 		final Map<Integer, Integer> columnWidths = metrics.getColumnWidths();
 
@@ -134,7 +136,7 @@ public class Table extends Node<TableRow> implements BlockElement {
 		return sb.toString();
 	}
 
-	private TableMetrics calculateTableMetrics(MarkdownSerializationOptions options)
+	private TableMetrics calculateTableMetrics(final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
 		final Map<Integer, Integer> columnWidths = new HashMap<>();
 
@@ -150,11 +152,11 @@ public class Table extends Node<TableRow> implements BlockElement {
 		return new TableMetrics(columnWidths);
 	}
 
-	public Alignment getAlignment(int columnIndex) {
+	public Alignment getAlignment(final int columnIndex) {
 		return getAlignment(columnIndex, DEFAULT_ALIGNMENT);
 	}
 
-	protected Alignment getAlignment(int columnIndex, Alignment fallback) {
+	protected Alignment getAlignment(final int columnIndex, final Alignment fallback) {
 		return alignments.getOrDefault(columnIndex, getDefaultAlignment(fallback));
 	}
 
@@ -166,7 +168,7 @@ public class Table extends Node<TableRow> implements BlockElement {
 		return alignments;
 	}
 
-	public void setAlignment(int index, Alignment alignment) {
+	public void setAlignment(final int index, final Alignment alignment) {
 		if (index < 0) {
 			throw new IllegalArgumentException("Index cannot be negative.");
 		}
@@ -178,7 +180,7 @@ public class Table extends Node<TableRow> implements BlockElement {
 		return firstRowIsHeader;
 	}
 
-	public void useFirstRowAsHeader(boolean firstRowIsHeader) {
+	public void useFirstRowAsHeader(final boolean firstRowIsHeader) {
 		this.firstRowIsHeader = firstRowIsHeader;
 		invalidateSerialized();
 	}
@@ -187,7 +189,7 @@ public class Table extends Node<TableRow> implements BlockElement {
 		return minimumColumnWidth;
 	}
 
-	public void setMinimumColumnWidth(int minimumColumnWidth) {
+	public void setMinimumColumnWidth(final int minimumColumnWidth) {
 		this.minimumColumnWidth = minimumColumnWidth;
 		invalidateSerialized();
 	}
@@ -196,17 +198,17 @@ public class Table extends Node<TableRow> implements BlockElement {
 		return getDefaultAlignment(DEFAULT_ALIGNMENT);
 	}
 
-	protected Alignment getDefaultAlignment(Alignment fallback) {
+	protected Alignment getDefaultAlignment(final Alignment fallback) {
 		return defaultAlignment != null ? defaultAlignment : fallback;
 	}
 
-	public void setDefaultAlignment(Alignment defaultAlignment) {
+	public void setDefaultAlignment(final Alignment defaultAlignment) {
 		this.defaultAlignment = Args.notNull(defaultAlignment, "Default alignment");
 		invalidateSerialized();
 	}
 
 	@Override
-	protected TableRow gateKeep(TableRow element) {
+	protected TableRow gateKeep(final TableRow element) {
 		element.setParent(this);
 		return element;
 	}

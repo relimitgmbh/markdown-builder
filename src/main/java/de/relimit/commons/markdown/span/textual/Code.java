@@ -27,12 +27,12 @@ public class Code extends Text {
 	 */
 	public static final Fences DEFAULT_FENCES = SAFE_FENCES;
 
-	public Code(Object stringifyable) {
+	public Code(final Object stringifyable) {
 		super(stringifyable);
 	}
 
 	@Override
-	protected Fences getFences(MarkdownSerializationOptions options) {
+	protected Fences getFences(final MarkdownSerializationOptions options) {
 		return options.getCodeFences();
 	}
 

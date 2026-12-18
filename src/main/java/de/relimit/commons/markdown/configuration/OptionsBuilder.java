@@ -12,7 +12,7 @@ import de.relimit.commons.markdown.span.textual.Textual;
 
 public class OptionsBuilder {
 
-	private MarkdownSerializationOptions options;
+	private final MarkdownSerializationOptions options;
 
 	private ConfigurableStringifier configurableStringifier;
 
@@ -22,7 +22,7 @@ public class OptionsBuilder {
 		this.options = new MarkdownSerializationOptions();
 	}
 
-	public OptionsBuilder(MarkdownSerializationOptions options) {
+	public OptionsBuilder(final MarkdownSerializationOptions options) {
 		/*
 		 * The serializer is not cloned because it could be any implementation.
 		 * However it will be a completely new one once serializers are added by
@@ -48,12 +48,12 @@ public class OptionsBuilder {
 		return configurableStringifier;
 	}
 
-	public <T, E extends T> OptionsBuilder stringifier(Class<T> clazz, Stringifier<E> serializer) {
+	public <T, E extends T> OptionsBuilder stringifier(final Class<T> clazz, final Stringifier<E> serializer) {
 		getConfigurablStringifier().register(clazz, serializer);
 		return this;
 	}
 
-	public <T, E extends T> OptionsBuilder defaultStringifier(Stringifier<?> serializer) {
+	public <T, E extends T> OptionsBuilder defaultStringifier(final Stringifier<?> serializer) {
 		getConfigurablStringifier().registerDefault(serializer);
 		return this;
 	}
@@ -65,42 +65,42 @@ public class OptionsBuilder {
 		return configurableEscaper;
 	}
 
-	public OptionsBuilder escaper(Class<? extends Textual> clazz, Escaper escaper) {
+	public OptionsBuilder escaper(final Class<? extends Textual> clazz, final Escaper escaper) {
 		getConfigurablEscaper().register(clazz, escaper);
 		return this;
 	}
 
-	public OptionsBuilder defaultEscaper(Escaper escaper) {
+	public OptionsBuilder defaultEscaper(final Escaper escaper) {
 		getConfigurablEscaper().registerDefault(escaper);
 		return this;
 	}
 
-	public OptionsBuilder lineSeparator(String separator) {
+	public OptionsBuilder lineSeparator(final String separator) {
 		options.setLineSeparator(separator);
 		return this;
 	}
 
-	public OptionsBuilder tableCellLineSeparator(String separator) {
+	public OptionsBuilder tableCellLineSeparator(final String separator) {
 		options.setTableCellLineSeparator(separator);
 		return this;
 	}
 
-	public OptionsBuilder defaultCodeBlockLanguage(CodeBlockLanguage language) {
+	public OptionsBuilder defaultCodeBlockLanguage(final CodeBlockLanguage language) {
 		options.setDefaultCodeBlockLangauge(language);
 		return this;
 	}
 
-	public OptionsBuilder codeFences(Fences fences) {
+	public OptionsBuilder codeFences(final Fences fences) {
 		options.setCodeFences(fences);
 		return this;
 	}
 
-	public OptionsBuilder defaultHorizontalRuleCharacter(HorizontalRuleCharacter character) {
+	public OptionsBuilder defaultHorizontalRuleCharacter(final HorizontalRuleCharacter character) {
 		options.setDefaultHorizontalRuleCharacter(character);
 		return this;
 	}
 
-	public OptionsBuilder defaultTableCellAlignment(Alignment alignment) {
+	public OptionsBuilder defaultTableCellAlignment(final Alignment alignment) {
 		options.setDefaultTableCellAlignment(alignment);
 		return this;
 	}

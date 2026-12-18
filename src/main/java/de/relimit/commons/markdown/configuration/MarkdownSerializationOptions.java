@@ -69,10 +69,10 @@ public class MarkdownSerializationOptions {
 	 * Copy constructor for shallow copy. The serializer in particular is not
 	 * cloned. So be careful augmenting the serializer of the copy on the fly.
 	 * It will change the original serializer.
-	 * 
+	 *
 	 * @param template
 	 */
-	public MarkdownSerializationOptions(MarkdownSerializationOptions template) {
+	public MarkdownSerializationOptions(final MarkdownSerializationOptions template) {
 		setSerializer(template.getSerializer());
 		setEscaper(template.getEscaper());
 		setLineSeparator(template.getLineSeparator());
@@ -95,7 +95,7 @@ public class MarkdownSerializationOptions {
 		return serializer;
 	}
 
-	public void setSerializer(Stringifier<Object> plainTextSerializer) {
+	public void setSerializer(final Stringifier<Object> plainTextSerializer) {
 		this.serializer = Args.notNull(plainTextSerializer, "plainTextSerializer");
 	}
 
@@ -103,7 +103,7 @@ public class MarkdownSerializationOptions {
 		return escaper;
 	}
 
-	public void setEscaper(Escaper escaper) {
+	public void setEscaper(final Escaper escaper) {
 		this.escaper = Args.notNull(escaper, "escaper");
 	}
 
@@ -111,7 +111,7 @@ public class MarkdownSerializationOptions {
 		return lineSeparator;
 	}
 
-	public void setLineSeparator(String lineSeparator) {
+	public void setLineSeparator(final String lineSeparator) {
 		this.lineSeparator = Args.notNull(lineSeparator, "lineSeparator");
 	}
 
@@ -119,7 +119,7 @@ public class MarkdownSerializationOptions {
 		return tableCellLineSeparator;
 	}
 
-	public void setTableCellLineSeparator(String tableCellLineSeparator) {
+	public void setTableCellLineSeparator(final String tableCellLineSeparator) {
 		this.tableCellLineSeparator = Args.notNull(tableCellLineSeparator, "tableCellLineSeparator");
 	}
 
@@ -127,7 +127,7 @@ public class MarkdownSerializationOptions {
 		return defaultCodeBlockLangauge;
 	}
 
-	public void setDefaultCodeBlockLangauge(CodeBlockLanguage defaultCodeBlockLangauge) {
+	public void setDefaultCodeBlockLangauge(final CodeBlockLanguage defaultCodeBlockLangauge) {
 		this.defaultCodeBlockLangauge = Args.notNull(defaultCodeBlockLangauge, "defaultCodeBlockLangauge");
 	}
 
@@ -135,7 +135,7 @@ public class MarkdownSerializationOptions {
 		return codeFences;
 	}
 
-	public void setCodeFences(Fences codeFences) {
+	public void setCodeFences(final Fences codeFences) {
 		this.codeFences = Args.notNull(codeFences, "codeFences");
 	}
 
@@ -143,7 +143,7 @@ public class MarkdownSerializationOptions {
 		return defaultHorizontalRuleCharacter;
 	}
 
-	public void setDefaultHorizontalRuleCharacter(HorizontalRuleCharacter defaultHorizontalRuleCharacter) {
+	public void setDefaultHorizontalRuleCharacter(final HorizontalRuleCharacter defaultHorizontalRuleCharacter) {
 		this.defaultHorizontalRuleCharacter = Args.notNull(defaultHorizontalRuleCharacter,
 				"defaultHorizontalRuleCharacter");
 	}
@@ -152,7 +152,7 @@ public class MarkdownSerializationOptions {
 		return defaultTableCellAlignment;
 	}
 
-	public void setDefaultTableCellAlignment(Alignment defaultTableCellAlignment) {
+	public void setDefaultTableCellAlignment(final Alignment defaultTableCellAlignment) {
 		this.defaultTableCellAlignment = Args.notNull(defaultTableCellAlignment, "defaultTableCellAlignment");
 	}
 
@@ -160,7 +160,7 @@ public class MarkdownSerializationOptions {
 		return defaultHeadingStyle;
 	}
 
-	public void setDefaultHeadingStyle(HeadingStyle defaultHeadingStyle) {
+	public void setDefaultHeadingStyle(final HeadingStyle defaultHeadingStyle) {
 		this.defaultHeadingStyle = Args.notNull(defaultHeadingStyle, "defaultHeadingStyle");
 	}
 
@@ -168,7 +168,7 @@ public class MarkdownSerializationOptions {
 		return defaultAdmonitionType;
 	}
 
-	public void setDefaultAdmonitionType(Type defaultAdmonitionType) {
+	public void setDefaultAdmonitionType(final Type defaultAdmonitionType) {
 		this.defaultAdmonitionType = Args.notNull(defaultAdmonitionType, "defaultAdmonitionType");
 	}
 
@@ -176,7 +176,7 @@ public class MarkdownSerializationOptions {
 		return defaultAdmonitionExpansion;
 	}
 
-	public void setDefaultAdmonitionExpansion(Expansion defaultAdmonitionExpansion) {
+	public void setDefaultAdmonitionExpansion(final Expansion defaultAdmonitionExpansion) {
 		this.defaultAdmonitionExpansion = Args.notNull(defaultAdmonitionExpansion, "defaultAdmonitionExpansion");
 	}
 
@@ -184,7 +184,7 @@ public class MarkdownSerializationOptions {
 		return defaultAdmonitionDisplay;
 	}
 
-	public void setDefaultAdmonitionDisplay(Display defaultAdmonitionDisplay) {
+	public void setDefaultAdmonitionDisplay(final Display defaultAdmonitionDisplay) {
 		this.defaultAdmonitionDisplay = Args.notNull(defaultAdmonitionDisplay, "defaultAdmonitionDisplay");
 	}
 
@@ -193,12 +193,12 @@ public class MarkdownSerializationOptions {
 	 * options are passed through all calls to
 	 * {@link MarkdownSerializable#serialize(MarkdownSerializationOptions)} so
 	 * this method is conveniently available where it is needed.
-	 * 
+	 *
 	 * @param element
 	 * @return
 	 * @throws MarkdownSerializationException
 	 */
-	public String stringify(Textual element) throws MarkdownSerializationException {
+	public String stringify(final Textual element) throws MarkdownSerializationException {
 		final Object stringifyable = element.getStringifyable();
 		String stringified = getSerializer().stringify(element, stringifyable);
 		stringified = getEscaper().escape(element, stringifyable, stringified);

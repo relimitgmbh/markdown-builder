@@ -37,11 +37,11 @@ public class MD {
 
 	// Paragraph and text
 
-	public static Paragraph paragraph(SpanElement... element) {
+	public static Paragraph paragraph(final SpanElement... element) {
 		return startParagraph().append(element).build();
 	}
 
-	public static Paragraph paragraph(Object... stringifyable) {
+	public static Paragraph paragraph(final Object... stringifyable) {
 		return startParagraph().plainText(stringifyable).build();
 	}
 
@@ -49,137 +49,137 @@ public class MD {
 		return new SpanElementNodeBuilder<>(new Paragraph());
 	}
 
-	public static PlainText txt(Object stringifyable) {
+	public static PlainText txt(final Object stringifyable) {
 		return new PlainText(stringifyable);
 	}
 
 	// heading
 
-	public static Heading heading(int level, Object stringifyable) {
+	public static Heading heading(final int level, final Object stringifyable) {
 		return new Heading(level, new PlainText(stringifyable));
 	}
 
-	public static Heading heading1(Object stringifyable) {
+	public static Heading heading1(final Object stringifyable) {
 		return heading(1, stringifyable);
 	}
 
-	public static Heading heading2(Object stringifyable) {
+	public static Heading heading2(final Object stringifyable) {
 		return heading(2, stringifyable);
 	}
 
-	public static Heading heading3(Object stringifyable) {
+	public static Heading heading3(final Object stringifyable) {
 		return heading(3, stringifyable);
 	}
 
 	// Emphasis
 
-	public static Emphasis emphasis(EmphasisType type, SpanElement element) {
+	public static Emphasis emphasis(final EmphasisType type, final SpanElement element) {
 		return new Emphasis(type, element);
 	}
 
-	public static Emphasis emphasis(EmphasisType type, Object stringifyable) {
+	public static Emphasis emphasis(final EmphasisType type, final Object stringifyable) {
 		return emphasis(type, txt(stringifyable));
 	}
 
-	public static Emphasis bold(SpanElement element) {
+	public static Emphasis bold(final SpanElement element) {
 		return emphasis(Type.BOLD, element);
 	}
 
-	public static Emphasis bold(Object stringifyable) {
+	public static Emphasis bold(final Object stringifyable) {
 		return emphasis(Type.BOLD, stringifyable);
 	}
 
-	public static Emphasis inserted(SpanElement element) {
+	public static Emphasis inserted(final SpanElement element) {
 		return emphasis(Type.INSERTED, element);
 	}
 
-	public static Emphasis inserted(Object stringifyable) {
+	public static Emphasis inserted(final Object stringifyable) {
 		return emphasis(Type.INSERTED, stringifyable);
 	}
 
-	public static Emphasis italic(SpanElement element) {
+	public static Emphasis italic(final SpanElement element) {
 		return emphasis(Type.ITALIC, element);
 	}
 
-	public static Emphasis italic(Object stringifyable) {
+	public static Emphasis italic(final Object stringifyable) {
 		return emphasis(Type.ITALIC, stringifyable);
 	}
 
-	public static Emphasis marked(SpanElement element) {
+	public static Emphasis marked(final SpanElement element) {
 		return emphasis(Type.MARKED, element);
 	}
 
-	public static Emphasis marked(Object stringifyable) {
+	public static Emphasis marked(final Object stringifyable) {
 		return emphasis(Type.MARKED, stringifyable);
 	}
 
-	public static Emphasis strikethrough(SpanElement element) {
+	public static Emphasis strikethrough(final SpanElement element) {
 		return emphasis(Type.STRIKETHROUGH, element);
 	}
 
-	public static Emphasis strikethrough(Object stringifyable) {
+	public static Emphasis strikethrough(final Object stringifyable) {
 		return emphasis(Type.STRIKETHROUGH, stringifyable);
 	}
 
-	public static Emphasis superscript(SpanElement element) {
+	public static Emphasis superscript(final SpanElement element) {
 		return emphasis(Type.SUPERSCRIPT, element);
 	}
 
-	public static Emphasis superscript(Object stringifyable) {
+	public static Emphasis superscript(final Object stringifyable) {
 		return emphasis(Type.SUPERSCRIPT, stringifyable);
 	}
 
-	public static Emphasis subscript(SpanElement element) {
+	public static Emphasis subscript(final SpanElement element) {
 		return emphasis(Type.SUBSCRIPT, element);
 	}
 
-	public static Emphasis subscript(Object stringifyable) {
+	public static Emphasis subscript(final Object stringifyable) {
 		return emphasis(Type.SUBSCRIPT, stringifyable);
 	}
 
 	// Code
 
-	public static Code code(Object stringifyable) {
+	public static Code code(final Object stringifyable) {
 		return new Code(stringifyable);
 	}
 
-	public static CodeBlock codeBlock(Object stringifyable) {
+	public static CodeBlock codeBlock(final Object stringifyable) {
 		return new CodeBlock(stringifyable);
 	}
 
-	public static CodeBlock codeBlock(Object stringifyable, CodeBlockLanguage language) {
+	public static CodeBlock codeBlock(final Object stringifyable, final CodeBlockLanguage language) {
 		return new CodeBlock(stringifyable, language);
 	}
 
 	// Hyperlink
 
-	public static HyperLink link(String url, SpanElement element) {
+	public static HyperLink link(final String url, final SpanElement element) {
 		return new HyperLink(url, element);
 	}
 
-	public static HyperLink link(String url, Object stringifyable) {
+	public static HyperLink link(final String url, final Object stringifyable) {
 		return link(url, txt(stringifyable));
 	}
 
-	public static HyperLink link(String url) {
+	public static HyperLink link(final String url) {
 		return new HyperLink(url);
 	}
 
 	// Table
 
-	public static TableCell cell(SpanElement stringifyable) {
+	public static TableCell cell(final SpanElement stringifyable) {
 		return new TableCell(stringifyable);
 	}
 
-	public static TableCell cell(Object stringifyable) {
+	public static TableCell cell(final Object stringifyable) {
 		return cell(txt(stringifyable));
 	}
 
-	public static TableRow row(TableCell... cells) {
+	public static TableRow row(final TableCell... cells) {
 		return new TableRowBuilder<>().append(cells).build();
 	}
 
-	public static TableRow row(Object... stringifyables) {
+	public static TableRow row(final Object... stringifyables) {
 		return new TableRowBuilder<>().append(MD::cell, stringifyables).build();
 	}
 
@@ -187,73 +187,73 @@ public class MD {
 
 	// Unordered list item
 
-	public static UnorderedListItemBuilder<Object> startUnorderedListItem(Paragraph title) {
+	public static UnorderedListItemBuilder<Object> startUnorderedListItem(final Paragraph title) {
 		return new UnorderedListItemBuilder<>(title);
 	}
 
-	public static UnorderedListItemBuilder<Object> startUnorderedListItem(Object title) {
+	public static UnorderedListItemBuilder<Object> startUnorderedListItem(final Object title) {
 		return startUnorderedListItem(paragraph(title));
 	}
 
-	public static ListItem unorderedListItem(Paragraph title) {
+	public static ListItem unorderedListItem(final Paragraph title) {
 		return startUnorderedListItem(title).build();
 	}
 
-	public static ListItem unorderedListItem(Object title) {
+	public static ListItem unorderedListItem(final Object title) {
 		return startUnorderedListItem(paragraph(title)).build();
 	}
 
 	// Ordered list item
 
-	public static OrderedListItemBuilder<Object> startOrderedListItem(Paragraph title) {
+	public static OrderedListItemBuilder<Object> startOrderedListItem(final Paragraph title) {
 		return new OrderedListItemBuilder<>(title);
 	}
 
-	public static OrderedListItemBuilder<Object> startOrderedListItem(Object title) {
+	public static OrderedListItemBuilder<Object> startOrderedListItem(final Object title) {
 		return startOrderedListItem(paragraph(title));
 	}
 
-	public static ListItem orderedListItem(Paragraph title) {
+	public static ListItem orderedListItem(final Paragraph title) {
 		return startOrderedListItem(title).build();
 	}
 
-	public static ListItem orderedListItem(Object title) {
+	public static ListItem orderedListItem(final Object title) {
 		return startOrderedListItem(paragraph(title)).build();
 	}
 
 	// Task list item
 
-	public static TaskListItemBuilder<Object> startTaskListItem(Paragraph title, boolean completed) {
+	public static TaskListItemBuilder<Object> startTaskListItem(final Paragraph title, final boolean completed) {
 		return new TaskListItemBuilder<>(title).completed(completed);
 	}
 
-	public static TaskListItemBuilder<Object> startTaskListItem(Object title, boolean completed) {
+	public static TaskListItemBuilder<Object> startTaskListItem(final Object title, final boolean completed) {
 		return startTaskListItem(paragraph(title), completed);
 	}
 
-	public static ListItem taskListItem(Paragraph title, boolean completed) {
+	public static ListItem taskListItem(final Paragraph title, final boolean completed) {
 		return startTaskListItem(title, completed).build();
 	}
 
-	public static ListItem taskListItem(Object title, boolean completed) {
+	public static ListItem taskListItem(final Object title, final boolean completed) {
 		return startTaskListItem(paragraph(title), completed).build();
 	}
 
 	// Admonition
 
-	public static Title title(Object title) {
+	public static Title title(final Object title) {
 		return new Title(title);
 	}
 
-	public static AdmonitionBuilder<Object> startAdmonition(Title title) {
+	public static AdmonitionBuilder<Object> startAdmonition(final Title title) {
 		return new AdmonitionBuilder<>(title);
 	}
 
-	public static Admonition admonition(Title title, BlockElement notice) {
+	public static Admonition admonition(final Title title, final BlockElement notice) {
 		return startAdmonition(title).append(notice).build();
 	}
 
-	public static Admonition admonition(Object title, Object notice) {
+	public static Admonition admonition(final Object title, final Object notice) {
 		return admonition(title(title), paragraph(notice));
 	}
 

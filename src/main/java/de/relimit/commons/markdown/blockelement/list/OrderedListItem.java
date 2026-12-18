@@ -7,16 +7,16 @@ public class OrderedListItem extends ListItem {
 
 	private int ordinal;
 
-	public OrderedListItem(Paragraph title) {
+	public OrderedListItem(final Paragraph title) {
 		super(title);
 	}
 
 	@Override
-	protected String getMarker(MarkdownSerializationOptions options) {
+	protected String getMarker(final MarkdownSerializationOptions options) {
 		return ordinal + ".";
 	}
 
-	void setOrdinal(int ordinal) {
+	void setOrdinal(final int ordinal) {
 		this.ordinal = ordinal;
 	}
 

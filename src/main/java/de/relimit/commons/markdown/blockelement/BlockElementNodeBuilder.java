@@ -42,18 +42,18 @@ public abstract class BlockElementNodeBuilder<P, B extends BlockElementNodeBuild
 	// Default false
 	private boolean quoted;
 
-	protected BlockElementNodeBuilder(BE element) {
+	protected BlockElementNodeBuilder(final BE element) {
 		super(element);
 	}
 
-	protected BlockElementNodeBuilder(BE element, MarkdownSerializableAppender<P, BE> parentAppender) {
+	protected BlockElementNodeBuilder(final BE element, final MarkdownSerializableAppender<P, BE> parentAppender) {
 		super(element, parentAppender);
 	}
 
 	/**
 	 * Every {@link BlockElement} added after this call is wrapped in a
 	 * {@link Blockquotes} element.
-	 * 
+	 *
 	 * @return
 	 */
 	public B quote() {
@@ -64,7 +64,7 @@ public abstract class BlockElementNodeBuilder<P, B extends BlockElementNodeBuild
 	/**
 	 * Every {@link BlockElement} added after this call is added without change
 	 * (not wrapped in a {@link Blockquotes} element.
-	 * 
+	 *
 	 * @return
 	 */
 	public B unquote() {
@@ -73,12 +73,11 @@ public abstract class BlockElementNodeBuilder<P, B extends BlockElementNodeBuild
 	}
 
 	@Override
-	protected BlockElement gateKeep(BlockElement element) {
+	protected BlockElement gateKeep(final BlockElement element) {
 		if (quoted) {
 			return new Blockquotes(element);
-		} else {
-			return element;
 		}
+		return element;
 
 	}
 
@@ -98,21 +97,21 @@ public abstract class BlockElementNodeBuilder<P, B extends BlockElementNodeBuild
 
 	// Code block
 
-	public B codeBlock(Object stringifyable) {
+	public B codeBlock(final Object stringifyable) {
 		return append(new CodeBlock(stringifyable));
 	}
 
-	public B codeBlock(Object stringifyable, CodeBlockLanguage language) {
+	public B codeBlock(final Object stringifyable, final CodeBlockLanguage language) {
 		return append(new CodeBlock(stringifyable, language));
 	}
 
 	// Heading
 
-	public B heading(Object stringifyable) {
+	public B heading(final Object stringifyable) {
 		return startHeading().plainText(stringifyable).end();
 	}
 
-	public B heading(int level, Object stringifyable) {
+	public B heading(final int level, final Object stringifyable) {
 		return startHeading(level).plainText(stringifyable).end();
 	}
 
@@ -120,7 +119,7 @@ public abstract class BlockElementNodeBuilder<P, B extends BlockElementNodeBuild
 		return new SpanElementNodeBuilder<>(new Heading(), this::append);
 	}
 
-	public SpanElementNodeBuilder<B, Heading> startHeading(int level) {
+	public SpanElementNodeBuilder<B, Heading> startHeading(final int level) {
 		return new SpanElementNodeBuilder<>(new Heading(level), this::append);
 	}
 
@@ -130,23 +129,23 @@ public abstract class BlockElementNodeBuilder<P, B extends BlockElementNodeBuild
 		return append(new HorizontalRule());
 	}
 
-	public B horizontalRule(HorizontalRuleCharacter character) {
+	public B horizontalRule(final HorizontalRuleCharacter character) {
 		return append(new HorizontalRule(character));
 	}
 
 	// Image
 
-	public B image(String url) {
+	public B image(final String url) {
 		return append(new Image(url));
 	}
 
-	public B image(String url, Object stringifyable) {
+	public B image(final String url, final Object stringifyable) {
 		return append(new Image(url, stringifyable));
 	}
 
 	// Paragraph
 
-	public B paragraph(Object stringifyable) {
+	public B paragraph(final Object stringifyable) {
 		return startParagraph().plainText(stringifyable).end();
 	}
 
@@ -160,12 +159,12 @@ public abstract class BlockElementNodeBuilder<P, B extends BlockElementNodeBuild
 		return new TableBuilder<>(this::append);
 	}
 
-	public <T> B table(Function<T, TableRow> converter, Collection<T> rows) {
+	public <T> B table(final Function<T, TableRow> converter, final Collection<T> rows) {
 		return table(converter, rows, (Object[]) null);
 	}
 
-	public <T, H> B table(Function<T, TableRow> converter, Collection<T> elements,
-			Object... stringifyableColumnHeaders) {
+	public <T, H> B table(final Function<T, TableRow> converter, final Collection<T> elements,
+			final Object... stringifyableColumnHeaders) {
 		final TableBuilder<B> tbb = startTable();
 		if (stringifyableColumnHeaders != null && stringifyableColumnHeaders.length > 0) {
 			// Header column
@@ -179,7 +178,7 @@ public abstract class BlockElementNodeBuilder<P, B extends BlockElementNodeBuild
 
 	// Admonition
 
-	public AdmonitionBuilder<B> startAdmonition(Title title) {
+	public AdmonitionBuilder<B> startAdmonition(final Title title) {
 		return new AdmonitionBuilder<>(title, this::append);
 	}
 

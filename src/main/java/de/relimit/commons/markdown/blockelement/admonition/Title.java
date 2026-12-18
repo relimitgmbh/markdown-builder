@@ -28,34 +28,34 @@ public class Title extends SpanElementNode implements BlockElement {
 	// empty and not swallowed (shows empty quotes "")
 	public static final Title NO_TITLE = new Title(true);
 
-	private boolean quote;
+	private final boolean quote;
 
-	private Title(boolean quote) {
+	private Title(final boolean quote) {
 		this.quote = quote;
 	}
 
-	public Title(Object stringifyable) {
+	public Title(final Object stringifyable) {
 		super(stringifyable);
 		this.quote = true;
 	}
 
-	public Title(SpanElement... elements) {
+	public Title(final SpanElement... elements) {
 		super(elements);
 		this.quote = true;
 	}
 
-	public Title(SpanElement element) {
+	public Title(final SpanElement element) {
 		super(element);
 		this.quote = true;
 	}
 
-	public Title(String text) {
+	public Title(final String text) {
 		super(text);
 		this.quote = true;
 	}
 
 	@Override
-	public Fences getFences(MarkdownSerializationOptions options) {
+	public Fences getFences(final MarkdownSerializationOptions options) {
 		if (quote) {
 			return Fences.between("\"", "\"");
 		}

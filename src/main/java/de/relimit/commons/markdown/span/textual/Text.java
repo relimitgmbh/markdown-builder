@@ -20,23 +20,23 @@ import de.relimit.commons.markdown.util.Strings;
  * The String returned may contain UNIX or Windows line breaks. These will be
  * reflected in the generated markdown as new lines but will not lead to new
  * paragraphs.
- * 
+ *
  */
 public abstract class Text extends MarkdownElement implements SpanElement, Textual {
 
-	private Object stringifyable;
+	private final Object stringifyable;
 
 	/**
 	 * Note that this constructor does not accept {@link MarkdownSerializable}s.
 	 * This is done because it would break type safety measures this library is
 	 * trying to uphold and to prevent accidental nesting of markdown elements
 	 * where the user intends to add text.
-	 * 
+	 *
 	 * @param stringifyable
 	 * @throws IllegalArgumentException
 	 *             if any {@link MarkdownSerializable} is passed as an argument
 	 */
-	public Text(Object stringifyable) {
+	public Text(final Object stringifyable) {
 		if (stringifyable == null) {
 			throw new IllegalArgumentException("Stringifyable cannot be null.");
 		}
@@ -54,7 +54,8 @@ public abstract class Text extends MarkdownElement implements SpanElement, Textu
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		final String text = getFences(options).fence(options.stringify(this));
 		// Covers UNIX and Windows
 		return Strings.splitLines(text);

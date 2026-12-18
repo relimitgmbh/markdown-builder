@@ -15,15 +15,15 @@ public class AdmonitionBuilder<P> extends BlockElementNodeBuilder<P, AdmonitionB
 		this(Title.NO_TITLE);
 	}
 
-	public AdmonitionBuilder(Title title, MarkdownSerializableAppender<P, Admonition> parentAppender) {
+	public AdmonitionBuilder(final Title title, final MarkdownSerializableAppender<P, Admonition> parentAppender) {
 		super(new Admonition(title), parentAppender);
 	}
 
-	public AdmonitionBuilder(Title title) {
+	public AdmonitionBuilder(final Title title) {
 		super(new Admonition(title));
 	}
 
-	public AdmonitionBuilder<P> title(Title title) {
+	public AdmonitionBuilder<P> title(final Title title) {
 		getElement().setTitle(title);
 		return this;
 	}
@@ -40,17 +40,17 @@ public class AdmonitionBuilder<P> extends BlockElementNodeBuilder<P, AdmonitionB
 		return new SpanElementNodeBuilder<>(new Title(), this::title);
 	}
 
-	public AdmonitionBuilder<P> type(Type type) {
+	public AdmonitionBuilder<P> type(final Type type) {
 		getElement().setType(type);
 		return this;
 	}
 
-	public AdmonitionBuilder<P> display(Display display) {
+	public AdmonitionBuilder<P> display(final Display display) {
 		getElement().setDisplay(display);
 		return this;
 	}
 
-	public AdmonitionBuilder<P> expansion(Expansion expansion) {
+	public AdmonitionBuilder<P> expansion(final Expansion expansion) {
 		getElement().setExpansion(expansion);
 		return this;
 	}

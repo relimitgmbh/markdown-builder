@@ -17,7 +17,7 @@ public abstract class BlockElementNode extends Node<BlockElement> implements Ind
 
 	private int indentationLevel = 0;
 
-	protected BlockElementNode(int indentationLevel) {
+	protected BlockElementNode(final int indentationLevel) {
 		this.indentationLevel = indentationLevel;
 	}
 
@@ -27,7 +27,7 @@ public abstract class BlockElementNode extends Node<BlockElement> implements Ind
 	}
 
 	@Override
-	public void setIndentationLevel(int indentationLevel) {
+	public void setIndentationLevel(final int indentationLevel) {
 		this.indentationLevel = indentationLevel;
 		for (final BlockElement element : elements) {
 			// crawl the tree and reset all indentation levels
@@ -41,22 +41,23 @@ public abstract class BlockElementNode extends Node<BlockElement> implements Ind
 		return Strings.fill(getIndentationLevel(), INDENT);
 	}
 
-	private boolean isQuoted(BlockElement blockElement) {
+	private boolean isQuoted(final BlockElement blockElement) {
 		return blockElement instanceof Blockquotes;
 	}
 
-	protected List<String> serializeFirstElement(BlockElement element, MarkdownSerializationOptions options)
+	protected List<String> serializeFirstElement(final BlockElement element, final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
 		return serializeElement(element, options);
 	}
 
-	protected List<String> serializeElement(BlockElement element, MarkdownSerializationOptions options)
+	protected List<String> serializeElement(final BlockElement element, final MarkdownSerializationOptions options)
 			throws MarkdownSerializationException {
 		return element.serializeLines(options).stream().map(l -> getIndent() + l).collect(Collectors.toList());
 	}
 
 	@Override
-	public List<String> serializeLines(MarkdownSerializationOptions options) throws MarkdownSerializationException {
+	public List<String> serializeLines(final MarkdownSerializationOptions options)
+			throws MarkdownSerializationException {
 		final List<String> lines = new ArrayList<>();
 		BlockElement predecessor = null;
 		for (final BlockElement element : elements) {

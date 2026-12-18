@@ -18,7 +18,7 @@ import de.relimit.commons.markdown.span.SpanElementNode;
  * {@link Table} is not a markdown node in the sense that it can directly take
  * other markdown elements as children like a {@link BlockElementNode} or a
  * {@link SpanElementNode} can.
- * 
+ *
  * @param <P>
  *            The parent builder to continue building on the parent after
  *            {@link #end()}
@@ -32,15 +32,15 @@ import de.relimit.commons.markdown.span.SpanElementNode;
 public abstract class NodeBuilder<P, B extends NodeBuilder<P, B, BE, NE>, BE extends Node<NE>, NE extends MarkdownSerializable>
 		extends NestableBuilder<P, B, BE> implements MarkdownSerializableAppender<B, NE> {
 
-	protected NodeBuilder(BE element, MarkdownSerializableAppender<P, BE> parent) {
+	protected NodeBuilder(final BE element, final MarkdownSerializableAppender<P, BE> parent) {
 		super(element, parent);
 	}
 
-	protected NodeBuilder(BE element) {
+	protected NodeBuilder(final BE element) {
 		super(element);
 	}
 
-	protected NE gateKeep(NE element) {
+	protected NE gateKeep(final NE element) {
 		return element;
 	}
 
@@ -51,19 +51,19 @@ public abstract class NodeBuilder<P, B extends NodeBuilder<P, B, BE, NE>, BE ext
 	}
 
 	@Override
-	public final B append(NE element) {
+	public final B append(final NE element) {
 		return append(Stream.of(element));
 	}
 
-	public final B append(NE... elements) {
+	public final B append(final NE... elements) {
 		return append(Arrays.stream(elements));
 	}
 
-	public final B append(Collection<NE> elements) {
+	public final B append(final Collection<NE> elements) {
 		return append(elements.stream());
 	}
 
-	public final B appendAll(BE node) {
+	public final B appendAll(final BE node) {
 		return append(node.getElements().stream());
 	}
 
@@ -72,7 +72,7 @@ public abstract class NodeBuilder<P, B extends NodeBuilder<P, B, BE, NE>, BE ext
 	 * for conveniently adding more than one "foreign" objects by taking a
 	 * converter {@link Function} as the first argument. Every element is passed
 	 * through the converter and the result of the conversion is then appended.
-	 * 
+	 *
 	 * @param <T>
 	 *            The "foreign" element type to be converted to the native
 	 *            element type this node expects
@@ -82,8 +82,8 @@ public abstract class NodeBuilder<P, B extends NodeBuilder<P, B, BE, NE>, BE ext
 	 *            The elements to be converted
 	 * @return The builder for method chaining
 	 */
-	public final <T> B append(Function<T, NE> converter, T... elements) {
-		return append(Arrays.stream(elements).map(e -> converter.apply(e)));
+	public final <T> B append(final Function<T, NE> converter, final T... elements) {
+		return append(Arrays.stream(elements).map(converter::apply));
 	}
 
 	/**
@@ -91,7 +91,7 @@ public abstract class NodeBuilder<P, B extends NodeBuilder<P, B, BE, NE>, BE ext
 	 * for conveniently adding more than one "foreign" objects by taking a
 	 * converter {@link Function} as the first argument. Every element is passed
 	 * through the converter and the result of the conversion is then appended.
-	 * 
+	 *
 	 * @param <T>
 	 *            The "foreign" element type to be converted to the native
 	 *            element type this node expects
@@ -101,8 +101,8 @@ public abstract class NodeBuilder<P, B extends NodeBuilder<P, B, BE, NE>, BE ext
 	 *            The elements to be converted
 	 * @return The builder for method chaining
 	 */
-	public final <T> B append(Function<T, NE> converter, Collection<T> elements) {
-		return append(elements.stream().map(e -> converter.apply(e)));
+	public final <T> B append(final Function<T, NE> converter, final Collection<T> elements) {
+		return append(elements.stream().map(converter::apply));
 	}
 
 }

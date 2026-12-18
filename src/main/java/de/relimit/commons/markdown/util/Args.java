@@ -13,18 +13,18 @@ public class Args {
 		// utility class
 	}
 
-	public static <T> T notNull(T arg, String argName) {
+	public static <T> T notNull(final T arg, final String argName) {
 		if (arg == null) {
 			throw new IllegalArgumentException(argName + " cannot be null.");
 		}
 		return arg;
 	}
 
-	public static boolean isNullOrEmpty(String arg) {
+	public static boolean isNullOrEmpty(final String arg) {
 		return arg == null || arg.isEmpty();
 	}
 
-	public static String notNullOrEmpty(String arg, String argName) {
+	public static String notNullOrEmpty(final String arg, final String argName) {
 		notNull(arg, argName);
 		if (arg.isEmpty()) {
 			throw new IllegalArgumentException(argName + " cannot be an empty String.");
@@ -32,7 +32,7 @@ public class Args {
 		return arg;
 	}
 
-	public static String notNullOrBlank(String arg, String argName) {
+	public static String notNullOrBlank(final String arg, final String argName) {
 		notNull(arg, argName);
 		if (arg.isBlank()) {
 			throw new IllegalArgumentException(argName + " cannot be an empty String.");

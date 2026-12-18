@@ -6,15 +6,15 @@ public class MarkdownSerializationException extends Exception {
 	public MarkdownSerializationException() {
 	}
 
-	public MarkdownSerializationException(String s) {
+	public MarkdownSerializationException(final String s) {
 		super(s);
 	}
 
-	public MarkdownSerializationException(String s, Throwable throwable) {
+	public MarkdownSerializationException(final String s, final Throwable throwable) {
 		super(s, throwable);
 	}
 
-	public MarkdownSerializationException(Throwable throwable) {
+	public MarkdownSerializationException(final Throwable throwable) {
 		super(throwable);
 	}
 

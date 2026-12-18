@@ -6,7 +6,8 @@ import de.relimit.commons.markdown.builder.MarkdownSerializableAppender;
 public class OrderedListBuilder<P> extends
 		ListBuilder<P, OrderedListBuilder<P>, OrderedList, OrderedListItemBuilder<OrderedListBuilder<P>>, OrderedListItem> {
 
-	public OrderedListBuilder(OrderedList element, MarkdownSerializableAppender<P, OrderedList> parentAppender) {
+	public OrderedListBuilder(final OrderedList element,
+			final MarkdownSerializableAppender<P, OrderedList> parentAppender) {
 		super(element, parentAppender);
 	}
 
@@ -15,13 +16,13 @@ public class OrderedListBuilder<P> extends
 	}
 
 	@Override
-	OrderedListItem createListItem(Paragraph title) {
+	OrderedListItem createListItem(final Paragraph title) {
 		return new OrderedListItem(title);
 	}
 
 	@Override
-	OrderedListItemBuilder<OrderedListBuilder<P>> createListItemBuilder(OrderedListItem listItem,
-			MarkdownSerializableAppender<OrderedListBuilder<P>, OrderedListItem> appender) {
+	OrderedListItemBuilder<OrderedListBuilder<P>> createListItemBuilder(final OrderedListItem listItem,
+			final MarkdownSerializableAppender<OrderedListBuilder<P>, OrderedListItem> appender) {
 		return new OrderedListItemBuilder<>(listItem, appender);
 	}
 
