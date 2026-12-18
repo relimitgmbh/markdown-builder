@@ -15,6 +15,10 @@ public class Paragraph extends SpanElementNode implements BlockElement {
 		super(stringifyable);
 	}
 
+	public Paragraph(final Object... elements) {
+		super(elements);
+	}
+
 	public Paragraph(final SpanElement... elements) {
 		super(elements);
 	}

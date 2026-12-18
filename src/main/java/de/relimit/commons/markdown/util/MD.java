@@ -41,8 +41,12 @@ public class MD {
 		return startParagraph().append(element).build();
 	}
 
-	public static Paragraph paragraph(final Object... stringifyable) {
-		return startParagraph().plainText(stringifyable).build();
+	/**
+	 * Keeps inline elements and wraps each ordinary value in plain text. Supply
+	 * any spaces between values explicitly.
+	 */
+	public static Paragraph paragraph(final Object... elements) {
+		return new Paragraph(elements);
 	}
 
 	public static SpanElementNodeBuilder<Void, Paragraph> startParagraph() {
@@ -179,8 +183,12 @@ public class MD {
 		return new TableRowBuilder<>().append(cells).build();
 	}
 
-	public static TableRow row(final Object... stringifyables) {
-		return new TableRowBuilder<>().append(MD::cell, stringifyables).build();
+	/**
+	 * Keeps existing cells and creates one cell per span or plain value.
+	 */
+	public static TableRow row(final Object... elements) {
+		return new TableRowBuilder<>()
+				.append(value -> value instanceof TableCell cell ? cell : new TableCell(value), elements).build();
 	}
 
 	// List item
