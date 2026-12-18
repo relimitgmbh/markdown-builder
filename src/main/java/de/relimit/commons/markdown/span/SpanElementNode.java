@@ -103,10 +103,8 @@ public abstract class SpanElementNode extends Node<SpanElement> {
 		}
 
 		final Fences fences = getFences(options);
-		fences.getLeading().ifPresent(s -> {
-			// Add a fence to the beginning of the first line
-			lines.set(0, s + lines.get(0));
-		});
+		// Add a fence to the beginning of the first line
+		fences.getLeading().ifPresent(s -> lines.set(0, s + lines.get(0)));
 		fences.getTrailing().ifPresent(s -> {
 			// Append a fence to the end of the last line
 			final int lastIndex = lines.size() - 1;

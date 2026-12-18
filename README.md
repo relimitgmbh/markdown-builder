@@ -138,7 +138,7 @@ public BlockElement horizontalRules() {
 			.paragraph("This is a paragraph followed by a horizontal rule.") //
 			.horizontalRule() //
 			.startParagraph().plainText("Different rule characters (to account " //
-					+ "for differences in markdown dialects) are possible as " // 
+					+ "for differences in markdown dialects) are possible as " //
 					+ "well. You can set your own standard via ") //
 			.code(MarkdownSerializationOptions.class).plainText(".") //
 			.end() //
@@ -185,7 +185,7 @@ public Table tables() {
 			.align(Alignment.RIGHT, Alignment.CENTER, Alignment.LEFT) // align each column
 			.startRow().startCell().plainText("Heading column 1").end() //
 			.startCell().plainText("Heading column 2").end() //
-			.startCell().plainText("Heading column 3").end().end() // 
+			.startCell().plainText("Heading column 3").end().end() //
 			.append(row("alignment", "of", "columns")) // MD utility class methods
 			.append(row("right", "center", "left")) //
 			.build();
@@ -460,7 +460,7 @@ Links
 public Document links() {
 	return Document.start() //
 			.startParagraph() //
-			.plainText("This is a paragraph containing inline type hyperlinks.\n" // 
+			.plainText("This is a paragraph containing inline type hyperlinks.\n" //
 					+ "The first link is ") //
 			.hyperlink("https://www.google.com") //
 			.plainText(".\nLinks can also contain a title attribute which is shown " //

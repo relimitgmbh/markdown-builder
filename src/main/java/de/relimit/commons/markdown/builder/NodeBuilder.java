@@ -83,7 +83,7 @@ public abstract class NodeBuilder<P, B extends NodeBuilder<P, B, BE, NE>, BE ext
 	 * @return The builder for method chaining
 	 */
 	public final <T> B append(final Function<T, NE> converter, final T... elements) {
-		return append(Arrays.stream(elements).map(e -> converter.apply(e)));
+		return append(Arrays.stream(elements).map(converter::apply));
 	}
 
 	/**
@@ -102,7 +102,7 @@ public abstract class NodeBuilder<P, B extends NodeBuilder<P, B, BE, NE>, BE ext
 	 * @return The builder for method chaining
 	 */
 	public final <T> B append(final Function<T, NE> converter, final Collection<T> elements) {
-		return append(elements.stream().map(e -> converter.apply(e)));
+		return append(elements.stream().map(converter::apply));
 	}
 
 }
